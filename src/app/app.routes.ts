@@ -46,7 +46,7 @@ export const routes: Routes = [
     title: 'Terms of Service | 5Tan Solutions',
     data: {
       page: 'terms',
-      description: 'Terms that apply to your use of the 5Tan Solutions website.',
+      description: 'Terms that apply to your use of the 5Tan Solutions website, and how project agreements, intellectual property and liability are handled.',
     },
   },
   {
