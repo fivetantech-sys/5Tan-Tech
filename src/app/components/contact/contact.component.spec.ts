@@ -69,6 +69,28 @@ describe('ContactComponent', () => {
     expect(component.status()).toBe('sent');
   });
 
+  it('tells the team which page the enquiry came from', () => {
+    fill();
+    component.onSubmit(ngForm(false));
+    const request = http.expectOne(environment.contactFormSubmitUrl);
+    expect(typeof request.request.body.page).toBe('string');
+    request.flush({ success: 'true' });
+  });
+
+  it('sends nothing when the form is submitted within seconds of appearing', () => {
+    fill();
+    component.shownAt = Date.now();
+    component.onSubmit(ngForm(false));
+    http.expectNone(environment.contactFormSubmitUrl);
+    expect(component.status()).toBe('failed');
+  });
+
+  it('offers a WhatsApp link with the message when sending fails', () => {
+    fill();
+    expect(component.whatsappFallbackLink).toContain('https://wa.me/923352227626?text=');
+    expect(decodeURIComponent(component.whatsappFallbackLink)).toContain('Test Person');
+  });
+
   it('reports failure when the service answers success "false"', () => {
     fill();
     component.onSubmit(ngForm(false));

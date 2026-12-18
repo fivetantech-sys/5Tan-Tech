@@ -7,6 +7,7 @@ import {
   inject,
   signal,
   untracked,
+  DOCUMENT,
 } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -18,6 +19,8 @@ import { LeadService } from '../../services/lead.service';
 import { SERVICE_GROUPS, SITE } from '../../content/site';
 
 const MIN_BRIEF_LENGTH = 20;
+/** A form sent sooner than this after it appeared was filled by a script, not a person. */
+const MIN_FILL_MS = 3_000;
 /** A message not accepted within this time is reported as failed. */
 const SEND_TIMEOUT_MS = 30_000;
 
@@ -34,6 +37,7 @@ export class ContactComponent {
   private readonly http = inject(HttpClient);
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
   readonly lead = inject(LeadService);
 
   readonly CheckIcon = Check;
@@ -54,7 +58,10 @@ export class ContactComponent {
 
   constructor() {
     this.keepEarlyTyping();
-    afterNextRender(() => this.ready.set(true));
+    afterNextRender(() => {
+      this.ready.set(true);
+      this.shownAt = Date.now();
+    });
 
     // Choosing a service or an offer after sending brings the form back.
     effect(() => {
@@ -64,6 +71,8 @@ export class ContactComponent {
   }
 
   honeypot = '';
+  /** When the form became usable in the browser. 0 until then. */
+  shownAt = 0;
   /** Where the reply will go, shown after sending. */
   sentTo = '';
 
@@ -106,6 +115,12 @@ export class ContactComponent {
     return `mailto:${this.email}?subject=${subject}&body=${body}`;
   }
 
+  /** Opens WhatsApp with what they typed, a second way to reach us if sending fails. */
+  get whatsappFallbackLink(): string {
+    const text = `Hi 5Tan Solutions, this is ${this.form.name.trim()}. ${this.form.brief.trim()}`;
+    return `https://wa.me/${this.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  }
+
   onSubmit(ngForm: NgForm): void {
     if (this.status() === 'sending') return;
 
@@ -125,6 +140,12 @@ export class ContactComponent {
       return;
     }
 
+    // Sent in under three seconds: no person types this fast. Offer the other ways to reach us.
+    if (this.shownAt && Date.now() - this.shownAt < MIN_FILL_MS) {
+      this.status.set('failed');
+      return;
+    }
+
     this.status.set('sending');
 
     const payload = {
@@ -133,6 +154,7 @@ export class ContactComponent {
       service: this.lead.service() || 'Not specified',
       budget: this.form.budget || 'Not specified',
       message: brief,
+      page: this.document.location?.pathname || '/',
       _subject: `[5Tan] New enquiry from ${name}`,
       _replyto: this.form.email.trim(),
       _template: 'table',

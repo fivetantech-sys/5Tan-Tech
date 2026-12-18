@@ -116,7 +116,9 @@
             @if (status() === 'failed') {
               <p class="form-error" role="alert">
                 Your message could not be sent.
-                <a [href]="mailtoLink">Email it to {{ email }}</a> instead, or try again.
+                <a [href]="mailtoLink">Email it to {{ email }}</a>,
+                <a [href]="whatsappFallbackLink" target="_blank" rel="noopener noreferrer">send it on WhatsApp</a>
+                <span class="sr-only">(opens in a new tab)</span>, or try again.
               </p>
             }
 
