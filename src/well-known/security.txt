@@ -1,0 +1,4 @@
+Contact: mailto:info@5tansolution.com
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://5tansolution.com/.well-known/security.txt

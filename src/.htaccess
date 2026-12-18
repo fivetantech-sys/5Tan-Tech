@@ -26,6 +26,17 @@ ErrorDocument 404 /404/index.html
   # Block browsing of the asset folders
   RewriteRule ^assets/(.*/)?$ - [F,L]
 
+  # Never serve source maps, notes, logs, dumps, backups or config files, and hide the
+  # build's unrendered page shell. None of these are pages or images, so search is unaffected.
+  RewriteRule \.(map|md|log|sql|bak|zip|env|ya?ml|ini)$ - [F,L]
+  RewriteRule ^index\.csr\.html$ - [R=404,L]
+
+  # One address per page: /index.html and /privacy/index.html go to / and /privacy
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/.+/index\.html[\s?]
+  RewriteRule ^(.+)/index\.html$ /$1 [R=301,L]
+
   # Home page
   RewriteRule ^$ index.html [L]
 
@@ -53,7 +64,7 @@ ErrorDocument 404 /404/index.html
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
-  # Browsers use HTTPS only for 30 days after a secure visit
+  # Browsers use HTTPS only for a year after a secure visit
   Header set Strict-Transport-Security "max-age=31536000"
 
   # Only these sources may load. Update this when adding a third-party service.
