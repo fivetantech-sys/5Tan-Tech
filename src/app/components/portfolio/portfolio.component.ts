@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { LucideAngularModule, ArrowRight, ExternalLink, GraduationCap } from 'lucide-angular';
 import { RevealDirective } from '../../directives/reveal.directive';
 import { LeadService } from '../../services/lead.service';
+import { caseStudyPath } from '../../content/case-studies';
 
 interface Project {
   title: string;
@@ -117,6 +118,8 @@ export class PortfolioComponent {
       image: { src: 'assets/portfolio/logistics.jpg', width: 600, height: 400 },
     },
   ];
+
+  readonly caseStudyPath = caseStudyPath;
 
   requestWalkthrough(title: string): void {
     this.lead.suggest(`I would like a walkthrough of the ${title}.`);

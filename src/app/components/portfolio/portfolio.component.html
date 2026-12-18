@@ -47,6 +47,16 @@
             }
           </ul>
 
+          @if (caseStudyPath(project.title); as path) {
+            <a
+              [routerLink]="path"
+              class="relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-white underline underline-offset-2"
+            >
+              Read the case study
+              <span class="sr-only">: {{ project.title }}</span>
+            </a>
+          }
+
           @if (project.demoLink) {
             <a
               [href]="project.demoLink"

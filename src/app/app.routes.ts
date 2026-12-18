@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { SERVICE_PAGES } from './content/service-pages';
+import { CASE_STUDIES } from './content/case-studies';
 
 const loadLegal = () =>
   import('./components/legal/legal.component').then((m) => m.LegalComponent);
@@ -22,6 +23,13 @@ export const routes: Routes = [
       import('./components/service-page/service-page.component').then((m) => m.ServicePageComponent),
     title: page.pageTitle,
     data: { slug: page.slug, description: page.description },
+  })),
+  ...CASE_STUDIES.map((study) => ({
+    path: `work/${study.slug}`,
+    loadComponent: () =>
+      import('./components/case-study/case-study.component').then((m) => m.CaseStudyComponent),
+    title: study.pageTitle,
+    data: { slug: study.slug, description: study.description },
   })),
   {
     path: 'privacy',

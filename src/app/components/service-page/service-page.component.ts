@@ -51,6 +51,14 @@ export class ServicePageComponent implements OnInit {
           provider: { '@id': `${SITE.url}/#organization` },
         },
         {
+          '@type': 'FAQPage',
+          mainEntity: this.page.questions.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        },
+        {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },

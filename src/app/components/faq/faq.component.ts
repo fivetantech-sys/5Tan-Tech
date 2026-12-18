@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { addStructuredData } from '../../content/structured-data';
 
 @Component({
   selector: 'app-faq',
@@ -64,4 +65,17 @@ export class FaqComponent {
       a: 'We offer 30 days of post-launch support, and can agree on longer-term maintenance if you need it.',
     },
   ];
+
+  constructor() {
+    // The same questions and answers that are visible on the page, for search engines.
+    addStructuredData(inject(DOCUMENT), inject(DestroyRef), 'faq-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: this.questions.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
 }
