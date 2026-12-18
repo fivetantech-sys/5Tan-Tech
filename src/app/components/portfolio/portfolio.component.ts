@@ -79,6 +79,24 @@ export class PortfolioComponent {
       linkLabel: 'Get it on Google Play',
     },
     {
+      title: 'MS Trade Hub',
+      category: 'Client Project',
+      description:
+        'A website and sales admin for an architectural lighting and smart-home importer: product catalogue, enquiries, quotations and invoices.',
+      tags: ['Laravel', 'Vue 3', 'TypeScript', 'Admin Portal'],
+      image: { src: 'assets/portfolio/ms-trade-hub.webp', width: 900, height: 416 },
+      demoLink: 'https://mstradehub.com',
+    },
+    {
+      title: 'Wee Wonders',
+      category: "Children's Learning Website",
+      description:
+        'Stories, books and games that help children aged 3 to 7 grow kind, humble and curious, with guides for parents and teachers.',
+      tags: ['Laravel', 'MySQL', 'Tailwind CSS', 'Admin Panel'],
+      image: { src: 'assets/portfolio/wee-wonders.webp', width: 900, height: 416 },
+      demoLink: 'https://weewonders.5tansolution.com',
+    },
+    {
       title: '5Tan ERP Suite',
       category: 'Enterprise Product',
       description:

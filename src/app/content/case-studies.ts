@@ -91,7 +91,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     },
     link: { url: 'https://zehrascanvas.5tansolution.com', label: "Visit Zehra's Canvas" },
     enquiry: 'I would like an online gallery or shop like Zehra’s Canvas.',
-    live: false,
+    live: true,
   },
   {
     slug: 'falah-foundation-website',
@@ -125,7 +125,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
     },
     link: { url: 'https://www.falahfoundation.org.pk/', label: 'Visit Falah Foundation' },
     enquiry: 'I would like help improving our organisation’s website, like the Falah Foundation work.',
-    live: false,
+    live: true,
   },
   {
     slug: 'al-rahim-zaika-house-ordering-app',
@@ -156,7 +156,72 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
       label: 'Get it on Google Play',
     },
     enquiry: 'I run a food business and want our own ordering app like Al Raheem’s.',
-    live: false,
+    live: true,
+  },
+  {
+    slug: 'ms-trade-hub-lighting-website',
+    name: 'MS Trade Hub',
+    pageTitle: 'MS Trade Hub Lighting Website and Admin | 5Tan',
+    description:
+      'How 5Tan built the website and sales admin for a Pakistani architectural lighting and smart-home importer: products, enquiries, quotations and invoices.',
+    kind: 'Client project',
+    headline: 'MS Trade Hub: a lighting catalogue with a sales admin behind it',
+    summary:
+      'A website for an importer and wholesaler of architectural lighting and smart-home products in Pakistan, with an admin portal where the team handles enquiries, quotations and invoices.',
+    brief:
+      'The business wanted a premium public website for homes, workplaces and commercial spaces, and one place behind it to manage products and turn enquiries into quotations. Its own brand had to stand alone, so no third-party brand names appear anywhere on the site.',
+    built: [
+      'A public website with collections, spaces, a product catalogue and enquiry forms, live since 11 December 2026',
+      '291 products in 10 categories at launch, shown without prices: each shows “Request price” until the client approves a price',
+      'Catalogues read online as page pictures instead of downloadable files',
+      'An admin portal for quotations, invoices, part payments, clients, coupons and discounts',
+      'Screens in the admin portal to edit the homepage, page texts, logo and settings',
+      'Two-factor sign-in, password reset and checks on files that customers upload',
+      'Search-engine files and structured data, and a WhatsApp and phone quote option on every page',
+    ],
+    tech: ['Laravel', 'Vue 3', 'TypeScript', 'Inertia', 'Tailwind CSS'],
+    image: {
+      src: 'assets/portfolio/ms-trade-hub.webp',
+      width: 900,
+      height: 416,
+      alt: 'The MS Trade Hub homepage showing a lit living room',
+    },
+    link: { url: 'https://mstradehub.com', label: 'Visit MS Trade Hub' },
+    enquiry: 'I sell products to businesses and want a website with a quotation system like MS Trade Hub.',
+    live: true,
+  },
+  {
+    slug: 'wee-wonders-children-learning-website',
+    name: 'Wee Wonders',
+    pageTitle: 'Wee Wonders Children’s Learning Website | 5Tan',
+    description:
+      'How 5Tan built Wee Wonders, a website of stories, books, games and parent guides that help children aged 3 to 7 grow kind, humble and curious.',
+    kind: 'Built by 5Tan',
+    headline: 'Wee Wonders: stories, books and games for kind, curious children',
+    summary:
+      'A children’s website for ages 3 to 7, built around Pip, a mouse with a red scarf, with videos, books, games and guides for parents and teachers.',
+    brief:
+      'The aim was to help parents and schools raise gentle, kind children, with a site that is playful for children and calm for grown-ups, and safe by design.',
+    built: [
+      'Videos grouped by value, such as kindness, respect and bravery, with a player that loads only when pressed',
+      'Books, with an Amazon buy button that shows only once a book is live',
+      'Games: jigsaw, memory match, maze, patterns, hide-and-seek and tic-tac-toe',
+      'Learn pages on flags, animal facts and plants',
+      'Articles and printables for parents and teachers, and a weekly lesson',
+      'A bedtime mode with soft colours',
+      'An admin panel to add videos, books, articles and lessons',
+      'No account needed, and no advertising or tracking added by us; the family-accounts feature is switched off on the live site',
+    ],
+    tech: ['Laravel', 'MySQL', 'Tailwind CSS', 'Admin panel'],
+    image: {
+      src: 'assets/portfolio/wee-wonders.webp',
+      width: 900,
+      height: 416,
+      alt: 'The Wee Wonders homepage with Pip the mouse',
+    },
+    link: { url: 'https://weewonders.5tansolution.com', label: 'Visit Wee Wonders' },
+    enquiry: 'I would like a website for children or families like Wee Wonders.',
+    live: true,
   },
 ];
 
@@ -169,6 +234,8 @@ export function caseStudyPath(projectTitle: string): string | undefined {
     "Zehra's Canvas": 'zehras-canvas-art-shop',
     'Falah Foundation': 'falah-foundation-website',
     'Al Rahim Zaika House': 'al-rahim-zaika-house-ordering-app',
+    'MS Trade Hub': 'ms-trade-hub-lighting-website',
+    'Wee Wonders': 'wee-wonders-children-learning-website',
   };
   const slug = slugs[projectTitle];
   return slug && CASE_STUDIES.some((study) => study.slug === slug) ? `/work/${slug}` : undefined;
