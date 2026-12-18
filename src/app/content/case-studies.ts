@@ -130,7 +130,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'al-rahim-zaika-house-ordering-app',
     name: 'Al Rahim Zaika House',
-    pageTitle: 'Food Ordering App for Al Rahim Zaika House | 5Tan',
+    pageTitle: 'Al Rahim Zaika House Ordering App | 5Tan Solutions',
     description:
       'How 5Tan built an Android food ordering app on Google Play for pickup and home delivery, with a staff side for orders.',
     kind: 'Client project',
@@ -161,7 +161,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'ms-trade-hub-lighting-website',
     name: 'MS Trade Hub',
-    pageTitle: 'MS Trade Hub Lighting Website and Admin | 5Tan',
+    pageTitle: 'MS Trade Hub Lighting Website | 5Tan Solutions',
     description:
       'How 5Tan built the website and sales admin for a Pakistani architectural lighting and smart-home importer: products, enquiries, quotations and invoices.',
     kind: 'Client project',
@@ -193,7 +193,7 @@ const ALL_CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'wee-wonders-children-learning-website',
     name: 'Wee Wonders',
-    pageTitle: 'Wee Wonders Children’s Learning Website | 5Tan',
+    pageTitle: 'Wee Wonders Learning Website for Kids | 5Tan Solutions',
     description:
       'How 5Tan built Wee Wonders, a website of stories, books, games and parent guides that help children aged 3 to 7 grow kind, humble and curious.',
     kind: 'Built by 5Tan',
