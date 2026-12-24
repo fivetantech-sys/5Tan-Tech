@@ -14,7 +14,17 @@ export interface Article {
   summary: string;
   published: string;
   modified: string;
-  sections: { heading: string; paragraphs?: string[]; bullets?: string[]; after?: string }[];
+  /** Short name for the breadcrumb. */
+  shortTitle: string;
+  /** Sentence shown after the list of case studies. */
+  closing: string;
+  sections: {
+    heading: string;
+    paragraphs?: string[];
+    bullets?: string[];
+    table?: { head: string[]; rows: string[][] };
+    after?: string;
+  }[];
 }
 
 export const ARTICLES: Article[] = [
@@ -28,6 +38,8 @@ export const ARTICLES: Article[] = [
       'Ask about six things: what exactly will be built, who owns it, how you will communicate, how it will be tested, what happens after launch, and who will really do the work. A good studio answers each one in plain language and in writing. Vague answers are information too.',
     published: '2026-12-24',
     modified: '2026-12-24',
+    shortTitle: 'Hiring a software company',
+    closing: 'If you are comparing studios, you are welcome to send us your list of questions.',
     sections: [
       {
         heading: 'Why this is hard to judge',
@@ -113,6 +125,81 @@ export const ARTICLES: Article[] = [
           'Refusal to put scope, ownership or support terms in writing.',
           'No examples of real, working projects you can open and look at.',
           'Guaranteed results that no one can honestly guarantee, such as exact search rankings.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'custom-vs-ready-made-software',
+    pageTitle: 'Custom vs Ready-Made Software Guide | 5Tan Solutions',
+    description:
+      'Should you buy off-the-shelf software or build your own? A plain guide to the trade-offs, with a checklist to decide for your business.',
+    headline: 'Custom software vs ready-made software: how to choose',
+    summary:
+      'Choose ready-made software when your process is ordinary and a good product already does 80 to 90 percent of what you need. Choose custom software when your process is what makes your business different, when workarounds are costing real time, or when you need to own and change the system. Many businesses end up with a mix.',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    shortTitle: 'Custom vs ready-made software',
+    closing: 'If you are deciding between a package and a custom build, tell us what you are trying to do and we will give you an honest view.',
+    sections: [
+      {
+        heading: 'What "ready-made" and "custom" mean',
+        bullets: [
+          'Ready-made (off the shelf): a product many companies use, usually paid for by subscription or licence. You adapt your work to it, within its settings.',
+          'Custom: software built for your way of working. You decide the features and, if the agreement says so, you own the result.',
+          'In between: configurable platforms and low-code tools, where much is set up rather than programmed. These are often a good first step.',
+        ],
+      },
+      {
+        heading: 'When ready-made is the better choice',
+        bullets: [
+          'The job is common: accounting, payroll, email marketing, online shop basics, customer support.',
+          'A product exists that fits most of your needs, and the rest can be handled by a small change in how you work.',
+          'You need to be running quickly, and you are comfortable with the vendor\'s pace of change.',
+          'You do not want to maintain software yourself or pay someone to.',
+        ],
+      },
+      {
+        heading: 'When custom is worth considering',
+        bullets: [
+          'Your process is unusual, and forcing it into a standard product causes errors or extra steps every day.',
+          'Workarounds are piling up: spreadsheets feeding other spreadsheets, copying data between tools, messages used as a database.',
+          'You need things the market does not offer, such as a specific mix of systems, a customer-facing feature or a rule only your business has.',
+          'You want control over your data, the roadmap and the cost over many years, rather than renting a product whose price and features change.',
+          'The software is part of what you sell.',
+        ],
+      },
+      {
+        heading: 'The costs people forget',
+        table: {
+          head: ['', 'Ready-made', 'Custom'],
+          rows: [
+            ['Start', 'Quick to begin', 'Needs scoping and building first'],
+            ['Ongoing', 'Subscription or licence; the price can change', 'Hosting, maintenance and updates you arrange'],
+            ['Fit', 'Fits the average business', 'Fits yours, if the scope was right'],
+            ['Changes', 'Wait for the vendor, or use settings', 'You decide, but changes need work'],
+            ['Risk', 'The vendor changes or closes a product', 'Poor scope or a weak build costs money to fix'],
+            ['Exit', 'Export tools vary', 'Depends on who owns the code and data'],
+          ],
+        },
+        after: 'Neither column wins in general. The table shows what to ask in each case.',
+      },
+      {
+        heading: 'A simple way to decide',
+        paragraphs: ['Answer these five questions honestly:'],
+        bullets: [
+          'Does a ready-made product cover most of what I do today?',
+          'How much time per week do we lose to workarounds, and who loses it?',
+          'Do I need to own the code or data, or is renting acceptable?',
+          'Can we describe, in writing, what the software must do?',
+          'Do we have the budget to maintain it after launch?',
+        ],
+        after: 'If the answer to the first is yes, start with ready-made. If the next three point to real, repeated costs and you can describe the need clearly, a custom build deserves a proper quote. If you cannot describe the need, start with a short scoping exercise before anything else.',
+      },
+      {
+        heading: 'Do not forget a middle path',
+        paragraphs: [
+          'Try the ready-made product first for a few weeks and write down exactly where it fails. That list becomes the specification for a small custom add-on or integration, which is far cheaper and safer than a full custom system.',
         ],
       },
     ],

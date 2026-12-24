@@ -1,4 +1,5 @@
 import { Component, DestroyRef, OnInit, inject, input, DOCUMENT } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule, ArrowRight } from 'lucide-angular';
 import { ARTICLES, Article } from '../../content/articles';
@@ -9,7 +10,7 @@ import { SITE } from '../../content/site';
 @Component({
   selector: 'app-article',
   standalone: true,
-  imports: [RouterLink, LucideAngularModule],
+  imports: [DatePipe, RouterLink, LucideAngularModule],
   templateUrl: './article.component.html',
 })
 export class ArticleComponent implements OnInit {

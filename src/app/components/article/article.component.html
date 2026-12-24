@@ -6,12 +6,12 @@
         <li aria-hidden="true">/</li>
         <li><a routerLink="/insights" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Insights</a></li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page">Hiring a software company</li>
+        <li aria-current="page">{{ article.shortTitle }}</li>
       </ol>
     </nav>
     <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">{{ article.headline }}</h1>
     <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-      By 5Tan Solutions · Published <time [attr.datetime]="article.published">24 December 2026</time>
+      By 5Tan Solutions · Published <time [attr.datetime]="article.published">{{ article.published | date: 'd MMMM y' }}</time>
     </p>
     <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 p-5 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
       <strong class="text-slate-900 dark:text-white">The short version.</strong> {{ article.summary }}
@@ -26,6 +26,32 @@
         <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">{{ section.heading }}</h2>
         @for (text of section.paragraphs ?? []; track text) {
           <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-3">{{ text }}</p>
+        }
+        @if (section.table) {
+          <div class="overflow-x-auto mb-3">
+            <table class="w-full text-left text-sm sm:text-base text-slate-700 dark:text-slate-300 border-collapse">
+              <thead>
+                <tr>
+                  @for (cell of section.table.head; track $index) {
+                    <th scope="col" class="p-3 border-b border-slate-300 dark:border-slate-700 font-semibold text-slate-900 dark:text-white">{{ cell }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of section.table.rows; track row[0]) {
+                  <tr>
+                    @for (cell of row; track $index) {
+                      @if ($first) {
+                        <th scope="row" class="p-3 border-b border-slate-200 dark:border-slate-800 font-semibold text-slate-900 dark:text-white">{{ cell }}</th>
+                      } @else {
+                        <td class="p-3 border-b border-slate-200 dark:border-slate-800">{{ cell }}</td>
+                      }
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
         @if (section.bullets) {
           <ul class="list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300 text-base sm:text-lg">
@@ -51,7 +77,7 @@
         }
       </ul>
       <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg">
-        If you are comparing studios, you are welcome to send us your list of questions.
+        {{ article.closing }}
       </p>
     </section>
 
