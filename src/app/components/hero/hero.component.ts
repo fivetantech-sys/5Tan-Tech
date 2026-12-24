@@ -13,6 +13,7 @@ import { STATS } from '../../content/site';
 export class HeroComponent {
   readonly ArrowRightIcon = ArrowRight;
   readonly CheckIcon = CheckCircle;
-  readonly stats = STATS;
-  readonly assurances = ['Reply within 24 hours', 'NDA signed on request', 'Dedicated project manager'];
+  /** The discovery package is an offer, not a result, so it is shown as a link instead. */
+  readonly proof = STATS.filter((stat) => stat.label !== 'Discovery package');
+  readonly assurances = ['Reply within 24 hours', 'NDA signed on request'];
 }

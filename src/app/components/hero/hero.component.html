@@ -1,55 +1,114 @@
-<section class="relative flex items-center justify-center overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20">
+<section class="hero-root relative overflow-hidden pt-28 pb-10 sm:pt-36 sm:pb-14">
 
-  <!-- Background decoration -->
-  <div class="hero-dot-grid absolute inset-0 pointer-events-none opacity-[0.35] dark:opacity-30" aria-hidden="true"></div>
-  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none" aria-hidden="true"></div>
+  <!-- Background decoration (static, decorative) -->
+  <div class="hero-dot-grid absolute inset-0 pointer-events-none opacity-[0.3] dark:opacity-25" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
 
-  <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 text-center">
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid items-center gap-10 lg:gap-12 lg:grid-cols-[1.02fr_1fr]">
 
-    <p class="badge hero-step">Software &amp; AI studio in Pakistan · Remote delivery worldwide</p>
+      <!-- Text column -->
+      <div class="text-left">
+        <p class="badge hero-step">Software &amp; AI studio · Remote delivery worldwide</p>
 
-    <h1 class="hero-h1 text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold leading-tight tracking-tight mb-6 text-slate-900 dark:text-white">
-      Custom software and AI automation
-      <span class="block text-gradient pb-1">that take work off your team</span>
-    </h1>
+        <h1 class="hero-h1 text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.06] tracking-tight mb-6 text-slate-900 dark:text-white">
+          Custom software and AI automation
+          <span class="block hero-accent pb-1">that turn business chaos into clarity</span>
+        </h1>
 
-    <p class="hero-step hero-sub text-base sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-9 leading-relaxed">
-      Tell us the problem. We design, build and support the web platform, mobile app,
-      AI assistant or dashboard that solves it, with a working build to try every two weeks.
-    </p>
+        <p class="hero-step hero-sub text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed">
+          Tell us the problem. We design, build and support the web platform, mobile app,
+          AI assistant or dashboard that solves it, with a working build to try every two weeks.
+        </p>
 
-    <div class="hero-step hero-ctas flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-      <a
-        routerLink="/" fragment="contact"
-        class="group w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all duration-200 glow-indigo"
-      >
-        Start a Project
-        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-      </a>
-      <a
-        routerLink="/" fragment="work"
-        class="w-full sm:w-auto flex items-center justify-center px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-colors duration-200"
-      >
-        See Our Work
-      </a>
+        <div class="hero-step hero-ctas flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+          <a
+            routerLink="/" fragment="contact"
+            class="group hero-cta-primary flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm glow-indigo"
+          >
+            Start a Project
+            <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          </a>
+          <a
+            routerLink="/" fragment="work"
+            class="flex items-center justify-center px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-colors duration-200"
+          >
+            See Our Work
+          </a>
+        </div>
+
+        <ul class="hero-step hero-ctas mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+          @for (item of assurances; track item) {
+            <li class="flex items-center gap-1.5">
+              <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              {{ item }}
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Visual column: a messy spreadsheet and chats become one working app. Decorative. -->
+      <figure class="hero-visual m-0" aria-hidden="true">
+        <div class="stage">
+          <span class="stage-label stage-before">Before: spreadsheet and chats</span>
+          <span class="stage-label stage-after">After: one working app</span>
+
+          <div class="mess">
+            <div class="sheet">
+              <div class="sheet-bar"><i></i><i></i><i></i><b>orders_final_v3.xlsx</b></div>
+              <div class="sheet-grid">
+                <span class="h">Order</span><span class="h">Customer</span><span class="h">Status</span><span class="h">Amount</span>
+                <span>042</span><span>Customer A</span><span>Pending</span><span>—</span>
+                <span>043</span><span>Customer B</span><span class="bad">???</span><span>2500</span>
+                <span>042</span><span>Customer A</span><span class="bad">Duplicate</span><span>2500</span>
+                <span>044</span><span class="bad">no name</span><span>Pending</span><span class="bad">?</span>
+              </div>
+            </div>
+            <p class="chat chat-1">Has my order been confirmed?</p>
+            <p class="chat chat-2">Please update the delivery address.</p>
+            <p class="chat chat-3">Price for 20 pieces?</p>
+          </div>
+
+          <div class="appwin">
+            <div class="app-bar"><i></i><i></i><i></i><b>Orders</b></div>
+            <div class="app-body">
+              <div class="app-side"><span class="on"></span><span></span><span></span><span></span></div>
+              <div class="app-main">
+                <div class="app-tiles">
+                  <div class="tile" style="--i:0"><small>New</small><em><u style="--w:46%"></u></em></div>
+                  <div class="tile" style="--i:1"><small>In progress</small><em><u style="--w:72%"></u></em></div>
+                  <div class="tile" style="--i:2"><small>Done</small><em><u style="--w:88%"></u></em></div>
+                </div>
+                <div class="app-rows">
+                  <div class="row" style="--i:3"><span>Customer A</span><b class="pill p-ok">Confirmed</b></div>
+                  <div class="row" style="--i:4"><span>Customer B</span><b class="pill p-pack">Packed</b></div>
+                  <div class="row" style="--i:5"><span>Customer C</span><b class="pill p-done">Delivered</b></div>
+                  <div class="row" style="--i:6"><span>Customer D</span><b class="pill p-ok">Confirmed</b></div>
+                  <div class="row" style="--i:7"><span>Customer E</span><b class="pill p-pack">Packed</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="hero-caption">Illustrative example, not a client system.</figcaption>
+      </figure>
     </div>
 
-    <ul class="hero-step hero-ctas mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
-      @for (item of assurances; track item) {
-        <li class="flex items-center gap-1.5">
-          <lucide-icon [img]="CheckIcon" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          {{ item }}
-        </li>
-      }
-    </ul>
-
-    <dl class="hero-step hero-stats mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
-      @for (stat of stats; track stat.label) {
-        <div class="stat-card">
-          <dt class="text-xs text-slate-600 dark:text-slate-400 leading-tight">{{ stat.label }}</dt>
-          <dd class="order-first text-2xl font-bold text-gradient">{{ stat.value }}</dd>
-        </div>
-      }
-    </dl>
+    <!-- Proof bar -->
+    <div class="hero-step hero-stats mt-12 sm:mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50 px-5 py-4">
+      <dl class="flex flex-wrap items-center gap-x-8 gap-y-3 sm:gap-x-12">
+        @for (stat of proof; track stat.label) {
+          <div class="flex items-baseline gap-2">
+            <dd class="order-first text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 tabular-nums">{{ stat.value }}</dd>
+            <dt class="text-sm text-slate-600 dark:text-slate-400">{{ stat.label }}</dt>
+          </div>
+        }
+      </dl>
+      <a routerLink="/" fragment="engagement" class="group inline-flex items-center gap-2 py-1 text-sm font-semibold text-indigo-700 dark:text-indigo-300 underline-offset-4 hover:underline">
+        Start with a 7-day discovery package
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+      </a>
+    </div>
   </div>
 </section>
