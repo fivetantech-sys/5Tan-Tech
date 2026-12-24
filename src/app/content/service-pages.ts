@@ -49,6 +49,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'Sample questions, the documents it should rely on and someone who can judge the answers.',
       },
+      {
+        question: 'Can it work in Urdu as well as English?',
+        answer:
+          'Most current AI models handle both, but quality varies by topic and by how formal the language is. We test with real questions in the languages your customers use before anything goes live.',
+      },
+      {
+        question: 'Can it connect to WhatsApp?',
+        answer:
+          "Often yes, through the WhatsApp Business platform, subject to Meta's rules and approval. We check what your account allows before designing the flow.",
+      },
     ],
     tools: ['GPT', 'Claude', 'Retrieval-augmented generation (RAG)', 'LangChain'],
   },
@@ -78,6 +88,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'That depends on the AI provider and the set-up. We explain where data would go and agree what may be sent before building.',
       },
+      {
+        question: 'Which AI provider will you use?',
+        answer:
+          'We choose by task, data sensitivity and running cost, and explain the trade-offs before building. You keep your own account with the provider where that is practical.',
+      },
+      {
+        question: 'How do you keep usage costs under control?',
+        answer:
+          'We set usage limits, log requests and choose the smallest model that does the job well, so you can see and cap what the feature costs to run.',
+      },
     ],
     tools: ['OpenAI API', 'Claude API', 'Embeddings'],
   },
@@ -104,6 +124,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
       {
         question: 'Do we have to replace our software?',
         answer: 'Not usually. We first look at connecting what you have.',
+      },
+      {
+        question: 'What if the automation gets a case wrong?',
+        answer:
+          'Cases the system is unsure about go to a review queue for a person, and every action is logged so mistakes can be traced and corrected.',
+      },
+      {
+        question: 'Which tasks are not worth automating?',
+        answer:
+          'Rare tasks, tasks that change every time and decisions that need judgment. We tell you if a task does not justify the effort.',
       },
     ],
     tools: ['OCR', 'Natural language processing', 'Zapier', 'Make', 'Business process management'],
@@ -132,6 +162,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         question: 'Do we need Power BI licences?',
         answer:
           'Sharing reports generally requires Microsoft licences. We confirm what your set-up needs.',
+      },
+      {
+        question: 'Can you use our Excel files as the data source?',
+        answer:
+          'Yes, Excel and CSV files are common starting points. If the files are inconsistent we suggest cleaning or restructuring them first, because a dashboard is only as reliable as its data.',
+      },
+      {
+        question: 'Who can see the dashboards?',
+        answer:
+          'That depends on your Power BI licensing and set-up. We agree who needs access, and what each person may see, before building.',
       },
     ],
     tools: ['Power BI', 'SQL', 'DAX', 'ETL pipelines'],
@@ -169,6 +209,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'Larger ideas can start with a fixed-price, 7-day discovery package. It ends with an effort estimate broken down by feature.',
       },
+      {
+        question: 'Why not use ready-made software?',
+        answer:
+          'Ready-made software is often the right answer. Custom software makes sense when your process is unusual, off-the-shelf tools force costly workarounds or you need to own and change the system.',
+      },
+      {
+        question: 'Do we own the code?',
+        answer:
+          'Ownership is agreed in writing before work starts, as part of the project agreement. Ask for it to be spelled out, whoever you hire.',
+      },
     ],
     tools: ['.NET', 'Java', 'Node.js', 'Laravel'],
   },
@@ -196,6 +246,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
       {
         question: 'What happens after launch?',
         answer: 'We offer 30 days of support and can agree on longer maintenance.',
+      },
+      {
+        question: 'Do I need both an Android and an iPhone app?',
+        answer:
+          'Not always. We look at who your customers are and which devices they use, then suggest starting with one platform or building both from a shared codebase.',
+      },
+      {
+        question: 'Who publishes the app to the stores?',
+        answer:
+          'The store account should be in your name. We can guide you through setup and prepare the listing, so you keep control of the app.',
       },
     ],
     tools: ['Flutter', 'React Native', 'Swift', 'Kotlin'],
@@ -225,6 +285,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'No. We build the technical foundations; rankings also depend on content and competition.',
       },
+      {
+        question: 'Do you build on Shopify or WooCommerce, or code from scratch?',
+        answer:
+          'It depends on your catalogue, budget and how much you want to change later. We recommend the simplest option that fits, not the most complicated one.',
+      },
+      {
+        question: 'Will customers be able to find the site on Google?',
+        answer:
+          'We build pages with search engines in mind, including clear titles, fast loading and crawlable content. No one can promise a ranking, and results take time.',
+      },
     ],
     tools: ['Shopify', 'WooCommerce', 'Next.js', 'Angular'],
   },
@@ -251,6 +321,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
       {
         question: 'Can you improve an existing product?',
         answer: 'We review it, rank the problems and redesign the ones that matter most first.',
+      },
+      {
+        question: 'Do you design before development starts?',
+        answer:
+          'Yes. Screens are prototyped and reviewed with you first, so changes are cheap to make before any code is written.',
+      },
+      {
+        question: 'Can you improve the design of an existing app or website?',
+        answer:
+          'Yes. We start by reviewing how people actually use it and where they get stuck, then propose focused changes rather than a full redesign.',
       },
     ],
     tools: ['Figma', 'Prototyping', 'Design systems'],
@@ -281,6 +361,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           "We compare cost, your team's skills and what you already run before recommending one.",
       },
+      {
+        question: 'How do you connect systems that have no API?',
+        answer:
+          'Sometimes through file exports, scheduled imports or a small connector service. We check what each system offers before promising a design.',
+      },
+      {
+        question: 'Where will our data be hosted?',
+        answer:
+          'We discuss region, cost and any legal or customer requirements with you first, then choose a cloud setup that fits them.',
+      },
     ],
     tools: ['AWS', 'Azure', 'Google Cloud', 'REST', 'GraphQL'],
   },
@@ -308,6 +398,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         question: 'Will releases cause downtime?',
         answer:
           'It depends on the system. We plan releases to avoid it where possible and agree any window in advance.',
+      },
+      {
+        question: 'Do we need DevOps if we are a small team?',
+        answer:
+          'A light setup is often enough: version control, automatic tests and a repeatable deployment. It reduces release mistakes without adding heavy process.',
+      },
+      {
+        question: 'Can you take over a server that someone else set up?',
+        answer:
+          'Yes, after reviewing how it is configured and documented. We note risks and propose fixes in order of importance.',
       },
     ],
     tools: ['Docker', 'GitHub Actions', 'CI/CD pipelines', 'Monitoring'],
@@ -338,6 +438,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'No. If you need certification against a standard, tell us which one so that we can discuss the scope.',
       },
+      {
+        question: 'Is this a one-time check or ongoing?',
+        answer:
+          'Both are possible. A one-time review finds current issues, and a regular review catches problems introduced by later changes.',
+      },
+      {
+        question: 'Will you fix the issues you find?',
+        answer:
+          'We report findings with clear priorities. Fixes can be done by us or by your own developers, as you prefer.',
+      },
     ],
     tools: ['OWASP Top 10', 'Code review', 'Access control review'],
   },
@@ -367,6 +477,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'No testing can. We focus first on the places where a failure would cost you most.',
       },
+      {
+        question: 'When should testing start?',
+        answer:
+          'As early as possible. Checking requirements and early builds is cheaper than finding problems just before launch.',
+      },
+      {
+        question: 'Do you test on real phones?',
+        answer:
+          'We test on a range of devices and browsers relevant to your users. The list is agreed with you based on who actually uses the product.',
+      },
     ],
     tools: ['Manual testing', 'Automated regression', 'API testing', 'Performance testing'],
   },
@@ -394,6 +514,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         question: 'Is support included after a project?',
         answer:
           'We offer 30 days of post-launch support and can agree on longer-term maintenance.',
+      },
+      {
+        question: 'What counts as maintenance?',
+        answer:
+          'Typically fixes, security updates, dependency upgrades, backups and small improvements. We agree what is included in writing.',
+      },
+      {
+        question: 'Can you support software you did not build?',
+        answer:
+          'Often yes, after a review of the code and hosting. If the risks are too high, we say so before agreeing to support it.',
       },
     ],
     tools: ['Issue tracking', 'Version control', 'Monitoring'],
@@ -423,6 +553,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'We agree that at the start: your lead can set priorities, or our project manager can run delivery.',
       },
+      {
+        question: 'How do we know the team is right for us?',
+        answer:
+          'We discuss the skills and experience you need, then propose a team and agree the terms with you before work begins.',
+      },
+      {
+        question: 'What if we need to scale the team up or down?',
+        answer:
+          'Changes in team size are agreed in the project terms, so both sides know how much notice is needed.',
+      },
     ],
     tools: ['Jira', 'Slack', 'Git'],
   },
@@ -451,6 +591,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
         answer:
           'Ads can bring traffic quickly; search work usually takes months. We do not promise a fixed result.',
       },
+      {
+        question: 'How long before marketing results show?',
+        answer:
+          'Paid campaigns can produce visits quickly, while search and content take months. We agree what to measure before spending anything.',
+      },
+      {
+        question: 'Who controls the advertising accounts?',
+        answer:
+          'The accounts should be in your name, with us given access. That way you keep your data and history if we ever stop working together.',
+      },
     ],
     tools: ['Google Ads', 'Meta Ads', 'SEO'],
   },
@@ -477,6 +627,16 @@ const PAGES: Record<ServiceName, Omit<ServicePage, 'service'>> = {
       {
         question: 'How do we start?',
         answer: 'Send a short description of the problem. We reply within 24 hours.',
+      },
+      {
+        question: 'What do we get at the end of a consulting engagement?',
+        answer:
+          'A written recommendation: options, trade-offs, a suggested order of work and the main risks, in plain language you can share with your team.',
+      },
+      {
+        question: 'Do we have to hire you to build what you recommend?',
+        answer:
+          'No. The recommendation stands on its own, and you may build it with us, with another team or in-house.',
       },
     ],
     tools: ['Strategy workshops', 'Roadmapping', 'Cloud adoption planning'],
