@@ -204,4 +204,86 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'when-a-spreadsheet-stops-being-enough',
+    pageTitle: 'When a Spreadsheet Stops Being Enough | 5Tan Solutions',
+    description:
+      'Seven signs your business has outgrown its spreadsheets, what to try first, and what moving to a simple web app involves.',
+    headline: 'When a spreadsheet stops being enough',
+    summary:
+      'A spreadsheet is enough until several people need to change the same data at once, until mistakes become expensive, or until you need rules, permissions or reports the sheet cannot enforce. Before building anything, try to tidy and protect what you have. If the same problems keep returning, a small web application made for your process is usually the next step.',
+    published: '2026-12-24',
+    modified: '2026-12-24',
+    shortTitle: 'Spreadsheet to web app',
+    closing: 'If your spreadsheets are the part of the business you worry about, tell us how they are used and we will give you an honest view.',
+    sections: [
+      {
+        heading: 'Why spreadsheets are so popular, and where they strain',
+        paragraphs: [
+          'Spreadsheets are one of the best tools ever made for small businesses. They are fast, flexible and familiar. But a spreadsheet that started as a simple list can slowly become the place where the whole business lives, and then its limits start to cost money.',
+        ],
+      },
+      {
+        heading: 'Seven signs you have outgrown your spreadsheet',
+        bullets: [
+          'More than one version exists. Files named "final", "final2" and "latest" are circulating, and nobody is sure which is correct.',
+          'People overwrite each other. Two people edit at once, or one person keeps the only copy.',
+          'The same data is typed in several places. An order is written in a sheet, then again in an invoice, then again in a message.',
+          'Mistakes reach customers: wrong prices, double bookings, missed follow-ups or stock that is not really in stock.',
+          'Only one person understands it. The sheet is full of formulas and colours that make sense to its author alone.',
+          'Everyone can see and change everything. You cannot show a staff member only their own orders, and you cannot tell who changed what.',
+          'You cannot get a reliable answer quickly. Simple questions such as "which customers have not paid?" take an hour of filtering and checking.',
+        ],
+        after: 'One or two of these is normal. If you recognise four or more, the spreadsheet is probably costing more than it saves.',
+      },
+      {
+        heading: 'What to try before building anything',
+        paragraphs: ['Software is not always the answer. Often you can get a lot further with a few habits:'],
+        bullets: [
+          'Keep one master file in a shared online sheet, and stop emailing copies.',
+          'Use one row per item and one column per fact, with no merged cells, so the data can be filtered and counted.',
+          'Use dropdown lists and data validation so entries are consistent.',
+          'Protect formulas and give people the least access they need.',
+          'Keep a short written note of what each sheet is for and who looks after it.',
+        ],
+        after: 'These steps are free, and they make any later move to software much easier, because clean data transfers cleanly.',
+      },
+      {
+        heading: 'What a web application adds',
+        paragraphs: ['A simple web application built around your process can give you things a sheet struggles with:'],
+        bullets: [
+          'One place for the data, so everyone sees the same current information.',
+          'Rules that prevent common mistakes, such as stopping a double booking or requiring a field before saving.',
+          'Roles and permissions, so each person sees and changes only what they should.',
+          'A history of who changed what and when.',
+          'Reports and search that show what you need without manual filtering.',
+          'Access from phones, and for customers or partners where that is useful, without sharing the whole file.',
+        ],
+      },
+      {
+        heading: 'What it does not fix',
+        paragraphs: [
+          'A new system does not repair a confused process. If nobody agrees how an order should move from enquiry to payment, software will only make the confusion faster. Agree the steps on paper first.',
+          'Also expect the move to take effort: your existing data has to be cleaned and imported, and people have to learn the new way of working.',
+        ],
+      },
+      {
+        heading: 'How the move usually goes',
+        bullets: [
+          'Write down the process, step by step, including the exceptions.',
+          'Clean the data you already have.',
+          'Start small: build the part that hurts most, not everything at once.',
+          'Run both side by side briefly, then switch.',
+          'Review after a few weeks and adjust.',
+        ],
+        after: 'Ask whoever builds it to agree the scope in writing, to confirm that you will own the code and data, and to show you a working version early.',
+      },
+      {
+        heading: 'A real example',
+        paragraphs: [
+          'PLAMS, a library management system we built ourselves, started from a common situation: many libraries keep their books, members and loans in registers or spreadsheets. In PLAMS that information lives in one place, with a catalogue, shelf locations, lending and returns, members and roles.',
+        ],
+      },
+    ],
+  },
 ];
