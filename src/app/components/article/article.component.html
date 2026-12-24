@@ -1,0 +1,68 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-10">
+  <div class="max-w-3xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a routerLink="/insights" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Insights</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Hiring a software company</li>
+      </ol>
+    </nav>
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">{{ article.headline }}</h1>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+      By 5Tan Solutions · Published <time [attr.datetime]="article.published">24 December 2026</time>
+    </p>
+    <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 p-5 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800">
+      <strong class="text-slate-900 dark:text-white">The short version.</strong> {{ article.summary }}
+    </p>
+  </div>
+</header>
+
+<article class="px-4 sm:px-6 pb-12">
+  <div class="max-w-3xl mx-auto">
+    @for (section of article.sections; track section.heading) {
+      <section class="mb-10">
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">{{ section.heading }}</h2>
+        @for (text of section.paragraphs ?? []; track text) {
+          <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-3">{{ text }}</p>
+        }
+        @if (section.bullets) {
+          <ul class="list-disc pl-6 space-y-2 text-slate-700 dark:text-slate-300 text-base sm:text-lg">
+            @for (item of section.bullets; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+        @if (section.after) {
+          <p class="mt-3 text-slate-700 dark:text-slate-300 text-base sm:text-lg">{{ section.after }}</p>
+        }
+      </section>
+    }
+
+    <section class="mb-6" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">What this looks like at 5Tan Solutions</h2>
+      <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-3">
+        We are a software and AI studio working remotely with clients in different countries. If you want to see what we have built, our case studies show real projects:
+      </p>
+      <ul class="list-disc pl-6 space-y-1 text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-4">
+        @for (study of studies; track study.slug) {
+          <li><a [routerLink]="['/work', study.slug]" class="underline text-indigo-700 dark:text-indigo-300">{{ study.name }}</a></li>
+        }
+      </ul>
+      <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg">
+        If you are comparing studios, you are welcome to send us your list of questions.
+      </p>
+    </section>
+
+    <div class="text-center mt-8" data-keep-clear>
+      <a
+        routerLink="/" fragment="contact"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+      >
+        Start a Project
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</article>

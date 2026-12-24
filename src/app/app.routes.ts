@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { SERVICE_PAGES } from './content/service-pages';
 import { CASE_STUDIES } from './content/case-studies';
+import { ARTICLES } from './content/articles';
 
 const loadLegal = () =>
   import('./components/legal/legal.component').then((m) => m.LegalComponent);
@@ -30,6 +31,22 @@ export const routes: Routes = [
       import('./components/case-study/case-study.component').then((m) => m.CaseStudyComponent),
     title: study.pageTitle,
     data: { slug: study.slug, description: study.description },
+  })),
+  {
+    path: 'insights',
+    loadComponent: () =>
+      import('./components/insights/insights.component').then((m) => m.InsightsComponent),
+    title: 'Insights for Software Buyers | 5Tan Solutions',
+    data: {
+      description: 'Plain-language guides from 5Tan Solutions for people who are buying or running software.',
+    },
+  },
+  ...ARTICLES.map((article) => ({
+    path: `insights/${article.slug}`,
+    loadComponent: () =>
+      import('./components/article/article.component').then((m) => m.ArticleComponent),
+    title: article.pageTitle,
+    data: { slug: article.slug, description: article.description },
   })),
   {
     path: 'privacy',
