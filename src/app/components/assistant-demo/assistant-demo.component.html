@@ -1,0 +1,82 @@
+<section id="assistant-demo" class="py-12 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto" aria-labelledby="assistant-heading">
+  <div class="grid items-center gap-10 lg:gap-14 lg:grid-cols-[1fr_1.05fr]">
+
+    <div>
+      <span class="section-badge">Interactive demo</span>
+      <h2 id="assistant-heading" class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+        Try an AI assistant that knows when to hand over
+      </h2>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mb-6">
+        Pick a customer question and watch how we design assistants. This is a scripted sample for a made-up shop, not a live AI, but the behaviour is what we build.
+      </p>
+      <ul class="space-y-3 mb-8 text-slate-700 dark:text-slate-300">
+        <li class="flex gap-3"><span class="demo-dot" aria-hidden="true"></span>Answers only from material you approve, such as policies and order data.</li>
+        <li class="flex gap-3"><span class="demo-dot" aria-hidden="true"></span>Says so when it does not know, instead of guessing.</li>
+        <li class="flex gap-3"><span class="demo-dot" aria-hidden="true"></span>Passes the conversation to your team with the full history.</li>
+      </ul>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          routerLink="/" fragment="contact"
+          (click)="startProject()"
+          class="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
+        >
+          Discuss an assistant for your business
+          <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </a>
+        <a
+          routerLink="/services/ai-chatbots"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-colors"
+        >
+          About AI chatbots and agents
+        </a>
+      </div>
+    </div>
+
+    <div class="demo-card" role="group" aria-label="Sample AI assistant chat">
+      <div class="demo-head">
+        <span class="demo-avatar" aria-hidden="true"><lucide-icon [img]="BotIcon" class="w-4 h-4" /></span>
+        <div class="min-w-0">
+          <p class="demo-title">Sample Store assistant</p>
+          <p class="demo-status" [class.demo-status-team]="handedOver()">
+            {{ handedOver() ? 'With the team' : 'Assistant' }}
+          </p>
+        </div>
+        <span class="demo-tag">Scripted demo</span>
+      </div>
+
+      <div #log class="demo-log" role="log" aria-live="polite" aria-label="Conversation">
+        <p class="msg msg-bot">Hi! I am a sample assistant. Pick a question below to see how I answer.</p>
+        @for (message of messages(); track message.id) {
+          <p class="msg" [class.msg-you]="message.from === 'you'" [class.msg-bot]="message.from === 'bot'" [class.msg-team]="message.from === 'team'">
+            @if (message.from === 'team') { <span class="msg-who">Team member</span> }
+            {{ message.text }}
+          </p>
+        }
+        @if (typing()) {
+          <p class="msg msg-bot msg-typing" aria-label="Typing"><i></i><i></i><i></i></p>
+        }
+      </div>
+
+      <div class="demo-actions">
+        @if (handedOver()) {
+          <p class="demo-note">The conversation now continues with a person, with the history attached.</p>
+        } @else {
+          <div class="demo-chips">
+            @for (question of questions; track question.id) {
+              <button type="button" class="demo-chip" [disabled]="busy()" (click)="ask(question)">{{ question.label }}</button>
+            }
+            @if (canHandOver()) {
+              <button type="button" class="demo-chip demo-chip-hand" [disabled]="busy()" (click)="handOver()">Yes, pass it to the team</button>
+            }
+          </div>
+        }
+        @if (messages().length) {
+          <button type="button" class="demo-reset" (click)="restart()">
+            <lucide-icon [img]="ResetIcon" class="w-3.5 h-3.5" aria-hidden="true" />
+            Start again
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
