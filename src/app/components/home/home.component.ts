@@ -27,11 +27,7 @@ import { ContactComponent } from '../contact/contact.component';
   ],
   template: `
     <app-hero />
-    @defer (on viewport; prefetch on idle) {
-      <app-assistant-demo />
-    } @placeholder {
-      <div class="min-h-[36rem] lg:min-h-[30rem]" aria-hidden="true"></div>
-    }
+    <app-assistant-demo />
     <app-marquee />
     <app-services />
     <app-industries />

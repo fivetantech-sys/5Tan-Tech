@@ -56,3 +56,331 @@
   background-color: rgba(15, 23, 42, 0.6);
   color: #a8b5c8;
 }
+
+/* ---- Home page: steps with a progress rail and a product that is built as you scroll ---- */
+.steps-rail .rail-line,
+.steps-rail .rail-fill {
+  position: absolute;
+  left: 0.8rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.rail-line {
+  background: #cbd5e1;
+}
+
+:host-context(.dark) .rail-line {
+  background: #334155;
+}
+
+.rail-fill {
+  background: linear-gradient(#6366f1, #2dd4bf);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.7rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 9999px;
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+:host-context(.dark) .rail-dot {
+  background: #0f172a;
+}
+
+.rail-dot.done {
+  border-color: #6366f1;
+  background: #6366f1;
+}
+
+.step-card {
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-active {
+  border-color: #6366f1;
+  box-shadow: 0 0.75rem 2rem rgba(99, 102, 241, 0.18);
+}
+
+.step-active .rail-dot {
+  transform: scale(1.3);
+}
+
+/* The product preview */
+.build-visual {
+  --bv-line: #cbd5e1;
+  --bv-fill: #e0e7ff;
+  --bv-solid: #6366f1;
+}
+
+:host-context(.dark) .build-visual {
+  --bv-line: #334155;
+  --bv-fill: #312e81;
+}
+
+.bv-window {
+  border-radius: 1rem;
+  border: 1px solid var(--bv-line);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1.5rem 3.5rem rgba(79, 70, 229, 0.16);
+}
+
+:host-context(.dark) .bv-window {
+  background: #0b1224;
+}
+
+.bv-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--bv-line);
+}
+
+.bv-bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--bv-line);
+}
+
+.bv-url {
+  flex: 1;
+  height: 0.9rem;
+  margin: 0 0.6rem;
+  border-radius: 9999px;
+  background: var(--bv-line);
+  opacity: 0.5;
+}
+
+.bv-live {
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+  background: #10b981;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.on-3 .bv-live {
+  opacity: 1;
+  transform: none;
+}
+
+.bv-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.9rem;
+  padding: 1rem;
+  min-height: 21rem;
+}
+
+.bv-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bv-nav b {
+  height: 1.7rem;
+  border-radius: 0.5rem;
+  border: 1.5px dashed var(--bv-line);
+  transition: background 0.5s, border-color 0.5s;
+}
+
+.bv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+/* Plan stage: dashed outlines only. Build stage: the blocks fill in one after another. */
+.bv-block {
+  border-radius: 0.6rem;
+  border: 1.5px dashed var(--bv-line);
+  transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+.bv-head {
+  height: 2.2rem;
+}
+
+.bv-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+}
+
+.bv-tile {
+  height: 3.6rem;
+}
+
+.bv-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 6rem;
+  padding: 0.6rem;
+}
+
+.bv-chart span {
+  flex: 1;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: var(--bv-solid);
+  transform: scaleY(0.06);
+  transform-origin: bottom;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bv-chart span:nth-child(1) { height: 45%; }
+.bv-chart span:nth-child(2) { height: 70%; }
+.bv-chart span:nth-child(3) { height: 55%; }
+.bv-chart span:nth-child(4) { height: 85%; }
+.bv-chart span:nth-child(5) { height: 65%; }
+
+.bv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem;
+}
+
+.bv-list span {
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--bv-line);
+}
+
+.on-1 .bv-block,
+.on-1 .bv-nav b {
+  border-style: solid;
+  border-color: transparent;
+  background: var(--bv-fill);
+}
+
+.on-1 .bv-chart span {
+  transform: none;
+}
+
+.on-1 .bv-chart span:nth-child(2) { transition-delay: 0.08s; }
+.on-1 .bv-chart span:nth-child(3) { transition-delay: 0.16s; }
+.on-1 .bv-chart span:nth-child(4) { transition-delay: 0.24s; }
+.on-1 .bv-chart span:nth-child(5) { transition-delay: 0.32s; }
+
+/* Test stage: a checklist card slides over the corner. */
+.bv-tests {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--bv-line);
+  background: #fff;
+  box-shadow: 0 0.8rem 2rem rgba(15, 23, 42, 0.18);
+  font-size: 0.72rem;
+  color: #334155;
+  opacity: 0;
+  transform: translateY(0.8rem);
+  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:host-context(.dark) .bv-tests {
+  background: #111c36;
+  color: #cbd5e1;
+}
+
+.bv-tests p {
+  margin: 0 0 0.1rem;
+  font-weight: 700;
+}
+
+.bv-tests span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bv-tests em {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 9999px;
+  border: 1.5px solid #94a3b8;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.on-2 .bv-tests {
+  opacity: 1;
+  transform: none;
+}
+
+.on-2 .bv-tests em {
+  background: #10b981;
+  border-color: #10b981;
+}
+
+.on-2 .bv-tests span:nth-of-type(2) em { transition-delay: 0.25s; }
+.on-2 .bv-tests span:nth-of-type(3) em { transition-delay: 0.5s; }
+
+/* Launch stage: the checklist steps back and the app is live. */
+.on-3 .bv-tests {
+  opacity: 0.0;
+  transform: translateY(0.8rem);
+}
+
+.bv-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.bv-caption span {
+  transition: color 0.3s;
+}
+
+.bv-caption .now {
+  color: #4f46e5;
+}
+
+:host-context(.dark) .bv-caption .now {
+  color: #a5b4fc;
+}
+
+.bv-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-fill,
+  .bv-chart span,
+  .bv-block,
+  .bv-tests {
+    transition: none;
+  }
+}

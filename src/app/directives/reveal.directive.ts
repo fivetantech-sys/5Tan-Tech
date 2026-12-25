@@ -1,4 +1,4 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, inject } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, inject, input } from '@angular/core';
 
 /**
  * Fades an element in when it first scrolls into view.
@@ -11,10 +11,12 @@ import { AfterViewInit, Directive, ElementRef, OnDestroy, inject } from '@angula
 })
 export class RevealDirective implements AfterViewInit, OnDestroy {
   private readonly el: HTMLElement = inject(ElementRef).nativeElement;
+  /** Bind `false` to switch the entrance off, for elements that animate in another way. */
+  readonly appReveal = input<boolean | ''>('');
   private observer?: IntersectionObserver;
 
   ngAfterViewInit(): void {
-    if (typeof IntersectionObserver === 'undefined') return;
+    if (this.appReveal() === false || typeof IntersectionObserver === 'undefined') return;
     // Already on screen (pre-rendered content): hiding it now would cause a flash.
     const box = this.el.getBoundingClientRect();
     if (box.height > 0 && box.top < window.innerHeight) return;

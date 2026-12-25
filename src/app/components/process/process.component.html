@@ -11,34 +11,74 @@
       </p>
     </div>
 
-    <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-      @for (step of steps(); track step.step; let i = $index) {
-        <li
-          appReveal
-          [style.animation-delay]="(i * 0.1) + 's'"
-          class="flex flex-col p-6 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800"
-        >
-          <div class="flex items-center justify-between mb-4">
-            <span class="step-badge">Step {{ step.step }}</span>
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300" aria-hidden="true">
-              <lucide-icon [img]="step.icon" class="w-5 h-5" />
+    <div [class]="preview() ? 'lg:grid lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:items-start' : ''">
+
+      @if (preview()) {
+        <figure class="build-visual hidden lg:block lg:sticky lg:top-28" aria-hidden="true"
+          [class.on-1]="stage() >= 1" [class.on-2]="stage() >= 2" [class.on-3]="stage() >= 3">
+          <div class="bv-window">
+            <div class="bv-bar"><i></i><i></i><i></i><span class="bv-url"></span><span class="bv-live">Live</span></div>
+            <div class="bv-body">
+              <div class="bv-nav"><b></b><b></b><b></b><b></b></div>
+              <div class="bv-main">
+                <div class="bv-block bv-head"></div>
+                <div class="bv-tiles"><div class="bv-block bv-tile"></div><div class="bv-block bv-tile"></div><div class="bv-block bv-tile"></div></div>
+                <div class="bv-block bv-chart"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="bv-block bv-list"><span></span><span></span><span></span></div>
+              </div>
+              <div class="bv-tests">
+                <p>Quality checks</p>
+                <span><em></em>Automated tests</span>
+                <span><em></em>Peer review</span>
+                <span><em></em>Security checks</span>
+              </div>
             </div>
           </div>
-
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ step.title }}</h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{{ step.description }}</p>
-
-          <ul class="mt-auto space-y-2">
-            @for (bullet of step.bullets; track bullet) {
-              <li class="bullet-item">
-                <span class="bullet-dot" aria-hidden="true"></span>
-                {{ bullet }}
-              </li>
-            }
-          </ul>
-        </li>
+          <figcaption class="bv-caption">
+            <span [class.now]="stage() === 0">Plan</span><span [class.now]="stage() === 1">Build</span><span [class.now]="stage() === 2">Test</span><span [class.now]="stage() === 3">Launch</span>
+          </figcaption>
+          <p class="bv-note">Illustrative example, not a client system.</p>
+        </figure>
       }
-    </ol>
+
+      <ol [class]="preview() ? 'steps-rail relative space-y-4 pl-9' : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6'">
+        @if (preview()) {
+          <span class="rail-line" aria-hidden="true"></span>
+          <span class="rail-fill" aria-hidden="true" [style.transform]="'scaleY(' + stage() / (steps().length - 1) + ')'"></span>
+        }
+        @for (step of steps(); track step.step; let i = $index) {
+          <li
+            [attr.data-index]="preview() ? i : null"
+            [appReveal]="!preview()"
+            [style.animation-delay]="(i * 0.1) + 's'"
+            [class.step-active]="preview() && stage() === i"
+            class="step-card relative flex flex-col p-6 rounded-2xl border bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800"
+          >
+            @if (preview()) {
+              <span class="rail-dot" [class.done]="stage() >= i" aria-hidden="true"></span>
+            }
+            <div class="flex items-center justify-between mb-4">
+              <span class="step-badge">Step {{ step.step }}</span>
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300" aria-hidden="true">
+                <lucide-icon [img]="step.icon" class="w-5 h-5" />
+              </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ step.title }}</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">{{ step.description }}</p>
+
+            <ul class="mt-auto space-y-2">
+              @for (bullet of step.bullets; track bullet) {
+                <li class="bullet-item">
+                  <span class="bullet-dot" aria-hidden="true"></span>
+                  {{ bullet }}
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ol>
+    </div>
 
     <ul class="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
       @for (item of commitments(); track item) {

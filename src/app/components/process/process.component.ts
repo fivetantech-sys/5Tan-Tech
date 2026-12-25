@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   LucideAngularModule,
@@ -35,6 +35,29 @@ interface ProcessStep {
 export class ProcessComponent {
   private readonly lead = inject(LeadService);
   readonly ArrowRightIcon = ArrowRight;
+  private readonly host: HTMLElement = inject(ElementRef).nativeElement;
+
+  /** The animated product preview belongs to the home page; service pages keep the plain grid. */
+  readonly preview = computed(() => !this.service());
+  /** Which step is in the middle of the screen. Drives the preview and the rail. */
+  readonly stage = signal(0);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.preview() || typeof IntersectionObserver === 'undefined') return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) this.stage.set(Number((entry.target as HTMLElement).dataset['index']));
+          }
+        },
+        { rootMargin: '-40% 0px -40% 0px' },
+      );
+      this.host.querySelectorAll('[data-index]').forEach((el) => observer.observe(el));
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
 
   /** Set on a service page, so that "Start a Project" preselects that service. */
   readonly service = input<ServiceName>();
