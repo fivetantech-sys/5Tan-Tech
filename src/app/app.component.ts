@@ -7,6 +7,7 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ChatLauncherComponent } from './components/chat-launcher/chat-launcher.component';
 import { SITE } from './content/site';
+import { RecordService } from './services/record.service';
 
 @Component({
   selector: 'app-root',
@@ -29,6 +30,7 @@ export class AppComponent {
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly records = inject(RecordService);
 
   constructor() {
     afterNextRender(() => this.handleScrolling());
@@ -83,6 +85,7 @@ export class AppComponent {
     const title = route.routeConfig?.title?.toString() ?? SITE.name;
 
     this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    if (!route.data['noindex']) this.records.countView(url);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: title }, 'property="og:title"');
     this.meta.updateTag({ property: 'og:description', content: description }, 'property="og:description"');

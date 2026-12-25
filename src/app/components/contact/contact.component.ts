@@ -10,6 +10,7 @@ import {
   DOCUMENT,
 } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { RecordService } from '../../services/record.service';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule, Check, CheckCircle, ArrowRight } from 'lucide-angular';
@@ -38,6 +39,7 @@ export class ContactComponent {
   private readonly host: HTMLElement = inject(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
   private readonly document = inject(DOCUMENT);
+  private readonly records = inject(RecordService);
   readonly lead = inject(LeadService);
 
   readonly CheckIcon = Check;
@@ -159,6 +161,16 @@ export class ContactComponent {
       _replyto: this.form.email.trim(),
       _template: 'table',
     };
+
+    // A copy for the admin's lead list. Quiet: the email below stays the main route.
+    void this.records.send('lead', {
+      name,
+      email: payload.email,
+      service: this.lead.service(),
+      budget: this.form.budget,
+      message: brief,
+      page: payload.page,
+    });
 
     this.http
       .post<{ success?: boolean | string }>(environment.contactFormSubmitUrl, payload, {

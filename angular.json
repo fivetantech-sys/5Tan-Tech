@@ -33,6 +33,16 @@
                 "output": "."
               },
               {
+                "glob": "**/*",
+                "input": "src/server/admin",
+                "output": "admin"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/server/api",
+                "output": "api"
+              },
+              {
                 "glob": "security.txt",
                 "input": "src/well-known",
                 "output": ".well-known"

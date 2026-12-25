@@ -5,6 +5,7 @@ import { MarqueeComponent } from '../marquee/marquee.component';
 import { IndustriesComponent } from '../industries/industries.component';
 import { ServicesComponent } from '../services/services.component';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
+import { ClientReviewsComponent } from '../client-reviews/client-reviews.component';
 import { ProcessComponent } from '../process/process.component';
 import { StarterPackagesComponent } from '../starter-packages/starter-packages.component';
 import { EngagementComponent } from '../engagement/engagement.component';
@@ -21,6 +22,7 @@ import { ContactComponent } from '../contact/contact.component';
     ServicesComponent,
     IndustriesComponent,
     PortfolioComponent,
+    ClientReviewsComponent,
     ProcessComponent,
     StarterPackagesComponent,
     EngagementComponent,
@@ -34,6 +36,7 @@ import { ContactComponent } from '../contact/contact.component';
     <app-services />
     <app-industries />
     <app-portfolio />
+    <app-client-reviews />
     <app-process />
     <app-starter-packages />
     <app-engagement />

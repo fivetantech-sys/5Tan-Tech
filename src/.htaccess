@@ -40,6 +40,9 @@ ErrorDocument 404 /404/index.html
   # Home page
   RewriteRule ^$ index.html [L]
 
+  # The admin: /admin runs the PHP page (its folder has its own DirectoryIndex)
+  RewriteRule ^admin/?$ admin/index.php [L]
+
   # Serve real files as they are
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]

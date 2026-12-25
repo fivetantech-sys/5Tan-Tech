@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal, afterNextRender } from '@angular/core';
+import { RecordService } from '../../services/record.service';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { timeout } from 'rxjs';
@@ -31,6 +32,7 @@ const PERMISSIONS: { id: Exclude<Permission, ''>; label: string; hint: string }[
 })
 export class ReviewComponent {
   private readonly http = inject(HttpClient);
+  private readonly records = inject(RecordService);
 
   readonly email = SITE.email;
   readonly whatsapp = SITE.whatsapp;
@@ -122,14 +124,33 @@ export class ReviewComponent {
     };
     if (this.contact().trim()) (payload as Record<string, string>)['_replyto'] = this.contact().trim();
 
+    // The admin keeps the review (waiting for approval); FormSubmit emails a copy. Either one is enough.
+    const stored = this.records.send('review', {
+      name,
+      company: this.company().trim(),
+      project: this.project().trim(),
+      email: this.contact().trim(),
+      rating: this.rating(),
+      worked: this.worked().trim(),
+      better: this.better().trim(),
+      permission: this.permission(),
+      hp: this.honeypot,
+    });
+
     this.http
       .post<{ success?: boolean | string }>(environment.contactFormSubmitUrl, payload, {
         headers: { Accept: 'application/json' },
       })
       .pipe(timeout(SEND_TIMEOUT_MS))
       .subscribe({
-        next: (response) => this.status.set(String(response?.success) === 'false' ? 'failed' : 'sent'),
-        error: () => this.status.set('failed'),
+        next: (response) =>
+          String(response?.success) === 'false' ? void this.settle(stored) : this.status.set('sent'),
+        error: () => void this.settle(stored),
       });
+  }
+
+  /** The email route failed: the review is still fine when the admin stored it. */
+  private async settle(stored: Promise<boolean>): Promise<void> {
+    this.status.set((await stored) ? 'sent' : 'failed');
   }
 }
