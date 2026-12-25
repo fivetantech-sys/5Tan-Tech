@@ -1,0 +1,126 @@
+<header class="px-4 sm:px-6 pt-28 pb-6 sm:pt-36 sm:pb-8">
+  <div class="max-w-2xl mx-auto">
+    <span class="section-badge">Client feedback</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      How did we <span class="text-gradient">do?</span>
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400">
+      Thank you for working with 5Tan Solutions. We would value your honest feedback, good or bad. It takes about five minutes, and it helps us improve and helps other people decide.
+    </p>
+    <ul class="mt-4 space-y-1 text-slate-700 dark:text-slate-300 text-base list-disc pl-6">
+      <li>Write what you really think. We do not want a review that is not true.</li>
+      <li>Nothing is published without your permission, and you choose how.</li>
+    </ul>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-16" aria-labelledby="feedback-heading">
+  <h2 id="feedback-heading" class="sr-only">Your feedback</h2>
+  <div class="max-w-2xl mx-auto">
+
+    @if (status() === 'sent') {
+      <div class="p-6 sm:p-8 rounded-3xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/20" role="status" tabindex="-1">
+        <p class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">Thank you.</p>
+        <p class="text-slate-700 dark:text-slate-300">We have your feedback and we read every one. If you left an email address, we may write to you about it.</p>
+      </div>
+    } @else if (!ready()) {
+      <p class="p-5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+        The form is loading. If it does not appear, you can write to us at
+        <a [href]="'mailto:' + email" class="underline text-indigo-700 dark:text-indigo-300">{{ email }}</a>.
+      </p>
+    } @else {
+      <form class="space-y-5" (submit)="submit($event)" novalidate aria-label="Client feedback">
+
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-4">
+          <div>
+            <label for="fb-name" class="block font-bold text-slate-900 dark:text-white mb-1">Your name</label>
+            <input id="fb-name" type="text" maxlength="120" autocomplete="name" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="name()" (input)="set('name', $event)" [attr.aria-invalid]="tried() && !name().trim()" />
+            @if (tried() && !name().trim()) { <p class="mt-1 text-sm text-red-600">Please tell us your name.</p> }
+          </div>
+          <div>
+            <label for="fb-company" class="block font-bold text-slate-900 dark:text-white mb-1">Company or organisation <span class="font-normal text-slate-500">(optional)</span></label>
+            <input id="fb-company" type="text" maxlength="160" autocomplete="organization" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="company()" (input)="set('company', $event)" />
+          </div>
+          <div>
+            <label for="fb-project" class="block font-bold text-slate-900 dark:text-white mb-1">What did we build or do for you? <span class="font-normal text-slate-500">(optional)</span></label>
+            <input id="fb-project" type="text" maxlength="200" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="project()" (input)="set('project', $event)" />
+          </div>
+          <div>
+            <label for="fb-email" class="block font-bold text-slate-900 dark:text-white mb-1">Email <span class="font-normal text-slate-500">(optional, only if you are happy for us to reply)</span></label>
+            <input id="fb-email" type="email" maxlength="160" autocomplete="email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="contact()" (input)="set('email', $event)" />
+          </div>
+        </div>
+
+        <fieldset class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <legend class="px-1 font-bold text-slate-900 dark:text-white">Overall, how would you rate working with us? <span class="font-normal text-slate-500">(optional)</span></legend>
+          <div class="mt-3 flex flex-wrap gap-2">
+            @for (n of stars; track n) {
+              <label class="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 dark:has-[:checked]:bg-indigo-950/30">
+                <input type="radio" name="rating" class="accent-indigo-600" [checked]="rating() === n" (change)="rating.set(n)" />
+                <span class="text-slate-800 dark:text-slate-200">{{ n }}{{ n === 5 ? ' (excellent)' : n === 1 ? ' (poor)' : '' }}</span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 space-y-4">
+          <div>
+            <label for="fb-worked" class="block font-bold text-slate-900 dark:text-white mb-1">What was it like working with us?</label>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">What did we do well, and what was the result for you? A few sentences is plenty.</p>
+            <textarea id="fb-worked" rows="5" maxlength="3000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="worked()" (input)="set('worked', $event)" [attr.aria-invalid]="tried() && worked().trim().length < 20"></textarea>
+            @if (tried() && worked().trim().length < 20) { <p class="mt-1 text-sm text-red-600">Please write a little more (at least 20 characters).</p> }
+          </div>
+          <div>
+            <label for="fb-better" class="block font-bold text-slate-900 dark:text-white mb-1">What could we have done better? <span class="font-normal text-slate-500">(optional)</span></label>
+            <textarea id="fb-better" rows="3" maxlength="3000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="better()" (input)="set('better', $event)"></textarea>
+          </div>
+        </div>
+
+        <fieldset class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <legend class="px-1 font-bold text-slate-900 dark:text-white">May we publish your feedback?</legend>
+          <div class="mt-3 space-y-2">
+            @for (item of permissions; track item.id) {
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 dark:has-[:checked]:bg-indigo-950/30">
+                <input type="radio" name="permission" class="mt-1 accent-indigo-600" [checked]="permission() === item.id" (change)="permission.set(item.id)" />
+                <span>
+                  <span class="block text-slate-900 dark:text-white font-semibold text-sm sm:text-base">{{ item.label }}</span>
+                  <span class="block text-sm text-slate-600 dark:text-slate-400">{{ item.hint }}</span>
+                </span>
+              </label>
+            }
+          </div>
+          @if (tried() && !permission()) { <p class="mt-2 text-sm text-red-600">Please choose one option.</p> }
+        </fieldset>
+
+        <div class="hidden" aria-hidden="true">
+          <label for="fb-hp">Leave this empty</label>
+          <input id="fb-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" [value]="honeypot" (input)="honeypot = $any($event.target).value" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" [disabled]="status() === 'sending'"
+            class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm transition-colors">
+            {{ status() === 'sending' ? 'Sending…' : 'Send my feedback' }}
+          </button>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Your feedback is sent to our team by email. See our <a routerLink="/privacy" class="underline text-indigo-700 dark:text-indigo-300">privacy policy</a>.
+          </p>
+        </div>
+
+        @if (status() === 'failed') {
+          <div class="p-4 rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/20 text-slate-800 dark:text-slate-200" role="alert">
+            <p class="font-semibold mb-1">We could not send it from this page.</p>
+            <p class="text-sm">Nothing is lost. Send what you wrote another way:
+              <a [href]="mailtoLink" class="underline text-indigo-700 dark:text-indigo-300">by email</a> or
+              <a [href]="whatsappLink" target="_blank" rel="noopener" class="underline text-indigo-700 dark:text-indigo-300">on WhatsApp</a>.
+            </p>
+          </div>
+        }
+      </form>
+    }
+
+    <p class="mt-8 text-sm text-slate-600 dark:text-slate-400">
+      Prefer to write it yourself? Email <a [href]="'mailto:' + email" class="underline text-indigo-700 dark:text-indigo-300">{{ email }}</a>.
+    </p>
+  </div>
+</section>

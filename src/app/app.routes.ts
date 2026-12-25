@@ -106,6 +106,15 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'review',
+    loadComponent: () => import('./components/review/review.component').then((m) => m.ReviewComponent),
+    title: 'Share Your Feedback | 5Tan Solutions',
+    data: {
+      noindex: true,
+      description: 'A short form for 5Tan Solutions clients to give honest feedback. Nothing is published without your permission.',
+    },
+  },
+  {
     path: 'about',
     loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),
     title: 'About 5Tan Solutions | Software & AI Studio',
