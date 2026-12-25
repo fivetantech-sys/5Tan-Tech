@@ -1,0 +1,58 @@
+<section id="starter-packages" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto" aria-labelledby="starter-heading">
+
+  <div class="text-center mb-10 sm:mb-14">
+    <span class="section-badge">Low-risk first steps</span>
+    <h2 id="starter-heading" class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
+      Not ready for a big project? <span class="text-gradient">Start small</span>
+    </h2>
+    <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-base sm:text-lg">
+      Each starter has a set scope and a clear deliverable. Afterwards you decide what happens next.
+    </p>
+  </div>
+
+  <ul class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+    @for (item of packages; track item.title; let i = $index) {
+      <li
+        appReveal
+        [style.animation-delay]="(i * 0.08) + 's'"
+        class="pack group relative flex flex-col p-6 sm:p-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60"
+      >
+        <div class="flex items-center justify-between mb-5">
+          <span class="pack-icon" aria-hidden="true"><lucide-icon [img]="item.icon" class="w-5 h-5" /></span>
+          <span class="pack-time">{{ item.duration }}</span>
+        </div>
+
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">{{ item.title }}</h3>
+        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">{{ item.problem }}</p>
+
+        <p class="pack-label">What we do</p>
+        <ul class="space-y-2 mb-5">
+          @for (line of item.does; track line) {
+            <li class="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
+              <lucide-icon [img]="CheckIcon" class="w-4 h-4 mt-0.5 flex-shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              {{ line }}
+            </li>
+          }
+        </ul>
+
+        <p class="pack-label">You receive</p>
+        <p class="text-sm font-medium text-slate-900 dark:text-slate-100 mb-6">{{ item.receive }}</p>
+
+        <a
+          routerLink="/" fragment="contact"
+          (click)="choose(item)"
+          class="mt-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm after:absolute after:inset-0 after:rounded-2xl"
+        >
+          {{ item.action }}
+          <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </a>
+      </li>
+    }
+  </ul>
+
+  <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
+    Not sure which fits?
+    <a routerLink="/" fragment="contact" class="font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-4">Tell us the problem</a>
+    and we will point you to the right one.
+  </p>
+</section>

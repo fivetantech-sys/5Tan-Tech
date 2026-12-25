@@ -6,6 +6,7 @@ import { IndustriesComponent } from '../industries/industries.component';
 import { ServicesComponent } from '../services/services.component';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
 import { ProcessComponent } from '../process/process.component';
+import { StarterPackagesComponent } from '../starter-packages/starter-packages.component';
 import { EngagementComponent } from '../engagement/engagement.component';
 import { FaqComponent } from '../faq/faq.component';
 import { ContactComponent } from '../contact/contact.component';
@@ -21,6 +22,7 @@ import { ContactComponent } from '../contact/contact.component';
     IndustriesComponent,
     PortfolioComponent,
     ProcessComponent,
+    StarterPackagesComponent,
     EngagementComponent,
     FaqComponent,
     ContactComponent,
@@ -33,6 +35,7 @@ import { ContactComponent } from '../contact/contact.component';
     <app-industries />
     <app-portfolio />
     <app-process />
+    <app-starter-packages />
     <app-engagement />
     <app-faq />
     <app-contact />
