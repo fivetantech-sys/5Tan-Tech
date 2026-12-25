@@ -375,4 +375,87 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'choosing-library-management-software',
+    pageTitle: 'Choosing Library Management Software | 5Tan Solutions',
+    description:
+      'How a small library can choose software: what to list first, how spreadsheets, open-source systems like Koha and hosted systems compare, and what to ask.',
+    headline: 'Choosing library management software',
+    summary:
+      'List what your library actually does every day, then choose the simplest option that covers it and that the people you have can run. A spreadsheet works for a very small collection with one careful person. An open-source system such as Koha is free to use and widely used, but someone has to install, host and update it. A hosted system, where a provider runs the software for you, takes that work away in exchange for an ongoing arrangement. Pick based on the people who will run it, not the longest feature list.',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    shortTitle: 'Choosing library software',
+    closing: 'If you run a library and want to see how PLAMS handles your day-to-day work, ask for a walkthrough.',
+    sections: [
+      {
+        heading: 'Why this decision is mostly about people',
+        paragraphs: [
+          'A library that keeps its books, members and loans in registers or spreadsheets will sooner or later ask whether it needs proper software. The honest answer depends less on features than on who will run the system and how big the library is. This guide helps you decide before you spend time or money.',
+        ],
+      },
+      {
+        heading: 'Start with a list of what you do',
+        paragraphs: ['Before comparing anything, write down the jobs the system must do. Most libraries need some of these:'],
+        bullets: [
+          'Record every book once, with its title, author and where it sits on the shelf.',
+          'Lend and return books, and show who has what.',
+          'Keep member records.',
+          'See what is overdue and who to remind.',
+          'Search the catalogue, for staff and sometimes for readers.',
+          'Print barcode or QR labels for books.',
+          'Report what the library owns and how it is used.',
+        ],
+        after: 'Mark each as "must have" or "nice to have". A short, honest list protects you from paying for features you will never use.',
+      },
+      {
+        heading: 'Your options side by side',
+        table: {
+          head: ['Option', 'Good for', 'Watch for'],
+          rows: [
+            ['Spreadsheet', 'A small collection, one careful person, no need to track loans closely', 'Duplicate and inconsistent records, hard to track who has which book, no overdue list, easy to overwrite'],
+            ['Open-source system, such as Koha', 'Libraries with technical help that want a free, widely used system that follows library standards such as MARC 21', 'Someone must install, host and update it, and set-up takes time to learn'],
+            ['Hosted library system', 'Libraries without technical staff that want the provider to run the software', 'An ongoing arrangement, so check what you pay over time and whether you can export your data'],
+            ['Custom-built system', 'Unusual rules that nothing else fits', 'The most effort, and it needs a team to keep it running'],
+          ],
+        },
+      },
+      {
+        heading: 'Questions that matter more than features',
+        bullets: [
+          'Who will run it day to day, and who fixes it when something breaks?',
+          'Can I export all my records in a standard format if I change my mind?',
+          'Does it fit how members really borrow: cards, barcodes, phones, paper?',
+          'How do I move my existing records in, and who cleans them first?',
+          'What will it cost over three years, counting staff time as well as money?',
+          'Does it need the internet all the time, and what happens when the connection drops?',
+        ],
+      },
+      {
+        heading: 'Moving off registers and spreadsheets',
+        paragraphs: ['Whatever you choose, the move goes better if you prepare:'],
+        bullets: [
+          'Give every copy of a book its own number, so two copies of the same title can be told apart.',
+          'Clean the list: one row per copy, one column per fact, the same spelling everywhere.',
+          'Try the new system with one shelf or section before moving everything.',
+          'Print labels as you go, so the shelf and the system match.',
+          'Run the old and the new side by side for a short time, then switch.',
+        ],
+        after: 'These steps help with any option, including staying on a spreadsheet for now.',
+      },
+      {
+        heading: 'An example: PLAMS',
+        paragraphs: [
+          'We built PLAMS, the Physical Library Assets Management System, ourselves, so we are not neutral here. It is a hosted system. It keeps a searchable catalogue with room and shelf locations, members, lending and returns with overdue and history views, public and private libraries with owners, librarians and roles, barcode and QR labels, membership subscriptions, library events and public search so readers can find books in libraries near them. There is also a Windows staff app.',
+          'It is not the right choice for every library. A library with its own technical staff that wants a free system and full control may find an open-source option fits better. If you would rather not run software yourself, a hosted system is worth a look. Our PLAMS case study is linked below.',
+        ],
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          'Do not start with a product. Start with your list of daily jobs, your people and your records. Then choose the simplest option that you can actually run, and make sure you can take your data with you.',
+        ],
+      },
+    ],
+  },
 ];
