@@ -458,4 +458,69 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'when-an-ai-assistant-should-hand-over-to-a-person',
+    pageTitle: 'When an AI Assistant Should Hand Over | 5Tan Solutions',
+    description:
+      'Six situations where an AI assistant should pass the conversation to a person, and how to design the hand-over so customers never repeat themselves.',
+    headline: 'When an AI assistant should hand over to a person',
+    summary:
+      'Hand over when the assistant is unsure, when the customer is upset or asks for a person, when money, safety or legal rights are involved, or when the same problem has failed twice. Pass the whole conversation with it, so the customer never has to repeat themselves, and make sure someone is actually there to take over.',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    shortTitle: 'AI assistant handover',
+    closing: 'If you are planning an AI assistant and want the hand-over designed properly, tell us how your customers contact you and we will give you an honest view.',
+    sections: [
+      {
+        heading: 'Why the hand-over matters',
+        paragraphs: [
+          'An AI assistant is most useful when it knows its limits. Customers forgive a chatbot that says "let me get a person for you". They do not forgive one that confidently gives the wrong answer or traps them in a loop. Designing the hand-over is as important as designing the answers.',
+        ],
+      },
+      {
+        heading: 'Six moments to hand over',
+        bullets: [
+          'The customer asks for a person. Always honour this at once. Hiding the option is the quickest way to lose trust.',
+          'The assistant does not know. If the answer is not in the approved material, say so and pass it on. A guess presented as fact is worse than a pause.',
+          'The customer is upset. Complaints, anger and distress need a human voice. A scripted apology makes things worse.',
+          'Money, health, safety or legal rights are involved. Refunds, disputes, cancelling a contract, and medical or safety questions should be decided by a person who is accountable.',
+          'The same problem has failed twice. If the assistant has tried and the customer is still stuck, stop trying and escalate.',
+          'The request is unusual or high-value. A large order, a special arrangement or a long-standing customer deserves attention from someone who can use judgement.',
+        ],
+      },
+      {
+        heading: 'What a good hand-over looks like',
+        bullets: [
+          'It is honest. The assistant says it is passing the conversation to the team, and what happens next.',
+          'The history travels with it. The person sees every message, so the customer does not repeat their question.',
+          'It says when to expect a reply. If nobody is online, the assistant says so and collects the details the team will need.',
+          'It does not loop back. After a hand-over the assistant stops answering that thread, unless the person returns it.',
+        ],
+        after: 'You can see a simple version of this in the sample assistant on our home page. It is a scripted demonstration, not a live AI, but it shows the behaviour we design for.',
+      },
+      {
+        heading: 'Plan for the person on the other side',
+        paragraphs: ['A hand-over only works if somebody is there. Before launching, decide:'],
+        bullets: [
+          'Who receives handed-over conversations, and when are they available?',
+          'How quickly do you promise to respond, and can you keep that promise?',
+          'Where does the conversation go if nobody is online?',
+          'Who reads a sample of conversations each week to find gaps and fix them?',
+        ],
+      },
+      {
+        heading: 'How to test it',
+        paragraphs: [
+          'Do not trust a demo. Before you go live, try the situations above with real wording from your own customers: the rude message, the question the assistant cannot answer, the refund request. Check that each one ends with a person, not a loop.',
+          'After launch, read real conversations regularly, because customers will always find cases you did not think of.',
+        ],
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          'A good assistant handles the repeated questions and steps aside for everything else. Decide where it steps aside, make the hand-over smooth, and make sure a person is ready. That is what makes customers trust the assistant.',
+        ],
+      },
+    ],
+  },
 ];
