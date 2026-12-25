@@ -49,6 +49,15 @@ export const routes: Routes = [
     data: { slug: article.slug, description: article.description },
   })),
   {
+    path: 'about',
+    loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),
+    title: 'About 5Tan Solutions | Software & AI Studio',
+    data: {
+      description:
+        '5Tan Solutions is a remote software and AI studio. See how we think, how we work and the real projects we have built for clients worldwide.',
+    },
+  },
+  {
     path: 'automation-calculator',
     loadComponent: () =>
       import('./components/automation-calculator/automation-calculator.component').then(

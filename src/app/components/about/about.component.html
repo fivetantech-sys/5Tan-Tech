@@ -1,0 +1,124 @@
+<header class="px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-14">
+  <div class="max-w-4xl mx-auto">
+    <span class="section-badge">About 5Tan Solutions</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      A software and AI studio that <span class="text-gradient">starts with your problem</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl">
+      5Tan Solutions designs, builds and supports custom software, AI assistants, mobile apps and cloud systems for clients worldwide. We work remotely, and we judge our work by whether it solves the problem you came with.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-label="Track record">
+  <ul class="max-w-4xl mx-auto grid grid-cols-3 gap-3 sm:gap-6 text-center">
+    @for (fact of facts; track fact.label) {
+      <li class="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+        <p class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">{{ fact.value }}</p>
+        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ fact.label }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="beliefs-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="beliefs-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6">How we think</h2>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      @for (item of beliefs; track item.title) {
+        <li class="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{{ item.title }}</h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+    <p class="mt-5 text-sm text-slate-600 dark:text-slate-400">
+      Read what
+      <a routerLink="/you-own-the-product" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">owning the product</a>
+      means, or see the
+      <a routerLink="/" fragment="starter-packages" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">starter packages</a>.
+    </p>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="ways-heading">
+  <div class="max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8">
+    <h2 id="ways-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">How we work</h2>
+    <ul class="space-y-3 list-disc pl-5 text-slate-700 dark:text-slate-300">
+      @for (line of ways; track line) {
+        <li>{{ line }}</li>
+      }
+    </ul>
+    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">
+      The steps in full are on the
+      <a routerLink="/" fragment="process" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">home page</a>.
+    </p>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="built-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="built-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">What we have built</h2>
+    <p class="text-slate-600 dark:text-slate-400 mb-6">Real projects you can open. Each case study says plainly what we built and what is ours.</p>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      @for (study of studies; track study.slug) {
+        <li>
+          <a
+            [routerLink]="['/work', study.slug]"
+            class="block h-full p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-indigo-500 transition-colors"
+          >
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">{{ study.kind }}</span>
+            <span class="block mt-1 text-lg font-bold text-slate-900 dark:text-white">{{ study.name }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@if (team.length) {
+  <section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="people-heading">
+    <div class="max-w-4xl mx-auto">
+      <h2 id="people-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6">The people</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        @for (person of team; track person.name) {
+          <li class="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+            @if (person.photo; as photo) {
+              <img [src]="photo.src" [attr.width]="photo.width" [attr.height]="photo.height" [alt]="person.name" loading="lazy" class="w-20 h-20 rounded-full object-cover mb-4" />
+            }
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ person.name }}</h3>
+            <p class="text-sm font-semibold text-indigo-700 dark:text-indigo-300 mb-2">{{ person.role }}</p>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ person.bio }}</p>
+            @if (person.profile; as profile) {
+              <a [href]="profile.url" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">
+                {{ profile.label }}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<section class="px-4 sm:px-6 pb-20 sm:pb-28" aria-labelledby="talk-heading">
+  <div class="max-w-4xl mx-auto text-center rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 p-8">
+    <h2 id="talk-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">Tell us the problem</h2>
+    <p class="text-slate-600 dark:text-slate-400 mb-6">Describe what slows your business down, and we will suggest a first step.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+      <a
+        routerLink="/" fragment="contact"
+        class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors"
+      >
+        Start a Project
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+      <a [href]="'mailto:' + site.email" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-4">
+        <lucide-icon [img]="MailIcon" class="w-4 h-4" aria-hidden="true" />{{ site.email }}
+      </a>
+      <a [href]="site.whatsappLink" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-4">
+        <lucide-icon [img]="ChatIcon" class="w-4 h-4" aria-hidden="true" />WhatsApp<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>
