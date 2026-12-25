@@ -49,6 +49,18 @@ export const routes: Routes = [
     data: { slug: article.slug, description: article.description },
   })),
   {
+    path: 'automation-calculator',
+    loadComponent: () =>
+      import('./components/automation-calculator/automation-calculator.component').then(
+        (m) => m.AutomationCalculatorComponent,
+      ),
+    title: 'Business Automation Cost Calculator | 5Tan Solutions',
+    data: {
+      description:
+        'Estimate what repetitive manual work costs your business each year and how much team time automation could free up. A calculator from 5Tan Solutions.',
+    },
+  },
+  {
     path: 'you-own-the-product',
     loadComponent: () =>
       import('./components/ownership/ownership.component').then((m) => m.OwnershipComponent),

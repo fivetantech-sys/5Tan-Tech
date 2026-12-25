@@ -1,0 +1,124 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-12">
+  <div class="max-w-5xl mx-auto">
+    <span class="section-badge">Business automation calculator</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 max-w-3xl">
+      What does repetitive work <span class="text-gradient">cost your business?</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl">
+      Enter how much time your team spends on repeated, manual tasks. You will see a rough yearly cost and how much time automation might free up. The numbers below are a sample: change them to match your business.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="calc-heading">
+  <h2 id="calc-heading" class="sr-only">Calculator</h2>
+  <div class="max-w-5xl mx-auto grid gap-6 lg:grid-cols-[1fr_1fr] items-start">
+
+    <form class="calc-card" (submit)="$event.preventDefault()" aria-label="Your numbers">
+      <p class="calc-card-title">Your numbers</p>
+
+      <label class="calc-field">
+        <span class="calc-label">People doing repetitive work</span>
+        <input type="number" inputmode="numeric" min="0" max="10000" step="1" [value]="people()" (input)="setPeople($event)" />
+      </label>
+
+      <label class="calc-field">
+        <span class="calc-label">Hours each person spends on it, per week</span>
+        <input type="number" inputmode="decimal" min="0" max="60" step="0.5" [value]="hours()" (input)="setHours($event)" />
+      </label>
+
+      <div class="grid grid-cols-[1fr_9rem] gap-3">
+        <label class="calc-field">
+          <span class="calc-label">Cost of one working hour</span>
+          <input type="number" inputmode="decimal" min="0" max="10000" step="1" [value]="rate()" (input)="setRate($event)" />
+        </label>
+        <label class="calc-field">
+          <span class="calc-label">Currency</span>
+          <select (change)="setCurrency($event)">
+            @for (item of currencies; track item.code) {
+              <option [value]="item.code" [selected]="item.code === currency()">{{ item.code }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <label class="calc-field">
+        <span class="calc-label">Working weeks per year</span>
+        <input type="number" inputmode="numeric" min="1" max="52" step="1" [value]="weeks()" (input)="setWeeks($event)" />
+      </label>
+
+      <label class="calc-field">
+        <span class="calc-label">
+          Share of that work you think could be automated
+          <strong class="calc-share">{{ share() }}%</strong>
+        </span>
+        <input type="range" min="0" max="100" step="5" [value]="share()" (input)="setShare($event)" class="calc-range" />
+        <span class="calc-hint">This is your own estimate. A review of the workflow gives a better one.</span>
+      </label>
+    </form>
+
+    <div class="calc-card calc-result" role="status" aria-live="polite" aria-atomic="true">
+      <p class="calc-card-title">Estimated result</p>
+
+      <p class="calc-big-label">Yearly cost of this manual work</p>
+      <p class="calc-big">{{ money(annualCost()) }}</p>
+      <p class="calc-sub">{{ count(totalHours()) }} hours a year</p>
+
+      <div class="calc-bar" aria-hidden="true"><span [style.transform]="'scaleX(' + share() / 100 + ')'"></span></div>
+
+      <div class="grid grid-cols-2 gap-4 mt-5">
+        <div>
+          <p class="calc-big-label">Time automation could free up</p>
+          <p class="calc-mid">{{ count(freedHours()) }} hours</p>
+          <p class="calc-sub">about {{ count(freedDays()) }} working days a year</p>
+        </div>
+        <div>
+          <p class="calc-big-label">Value of that time</p>
+          <p class="calc-mid">{{ money(freedValue()) }}</p>
+          <p class="calc-sub">at your hourly cost</p>
+        </div>
+      </div>
+
+      <p class="calc-note">
+        An estimate from the numbers you entered, not a quote or a promise. It leaves out the cost of building and maintaining any automation, and freed time becomes savings only if it is used or reduced.
+      </p>
+
+      <a
+        routerLink="/" fragment="contact"
+        (click)="start()"
+        class="mt-6 inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold"
+      >
+        Review my workflow with 5Tan
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+      <p class="calc-hint mt-3">Nothing you type here leaves your browser until you send the contact form.</p>
+    </div>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-16 sm:pb-24" aria-labelledby="how-heading">
+  <div class="max-w-5xl mx-auto grid gap-6 md:grid-cols-2">
+    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <h2 id="how-heading" class="text-xl font-bold text-slate-900 dark:text-white mb-3">How the estimate works</h2>
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc pl-5">
+        <li>Yearly hours = people × hours per week × working weeks.</li>
+        <li>Yearly cost = yearly hours × the cost of one working hour.</li>
+        <li>Time that could be freed = yearly hours × the share you think can be automated.</li>
+      </ul>
+    </div>
+    <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">What it does not include</h2>
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc pl-5">
+        <li>The cost of building, running and maintaining automation.</li>
+        <li>Mistakes, delays or lost sales caused by manual work.</li>
+        <li>Work that needs a person to decide or approve. Good automation keeps people in charge of those steps.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="max-w-5xl mx-auto mt-8 text-sm text-slate-600 dark:text-slate-400">
+    Want a more reliable answer? Our
+    <a routerLink="/" fragment="starter-packages" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">Workflow Rescue Sprint</a>
+    maps one workflow and shows what is worth automating. You own the product we build:
+    <a routerLink="/you-own-the-product" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">see what that means</a>.
+  </p>
+</section>
