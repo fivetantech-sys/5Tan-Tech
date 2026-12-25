@@ -1,0 +1,74 @@
+<header class="px-4 sm:px-6 pt-28 pb-10 sm:pt-36 sm:pb-14">
+  <div class="max-w-3xl mx-auto">
+    <span class="section-badge">Your product, your decision</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      You own the <span class="text-gradient">product we build</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400">
+      We build products that solve a real business problem. When the project is complete, the product is yours.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="means-heading">
+  <div class="max-w-3xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-6 sm:p-8">
+    <h2 id="means-heading" class="text-2xl font-bold text-slate-900 dark:text-white mb-5">What this means for you</h2>
+    <ul class="space-y-4">
+      @for (line of means; track line) {
+        <li class="flex gap-3 text-base sm:text-lg text-slate-800 dark:text-slate-200">
+          <lucide-icon [img]="CheckIcon" class="w-5 h-5 mt-1 flex-shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+          {{ line }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="control-heading">
+  <div class="max-w-3xl mx-auto">
+    <h2 id="control-heading" class="text-2xl font-bold text-slate-900 dark:text-white mb-6">How we keep you in control</h2>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      @for (item of control; track item.title) {
+        <li class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">{{ item.title }}</h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+    <p class="mt-5 text-sm text-slate-600 dark:text-slate-400">
+      See the
+      <a routerLink="/" fragment="starter-packages" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">starter packages</a>
+      and
+      <a routerLink="/" fragment="process" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">how we work</a>.
+    </p>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-12 sm:pb-16" aria-labelledby="faq-heading">
+  <div class="max-w-3xl mx-auto">
+    <h2 id="faq-heading" class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Questions people ask</h2>
+    <dl class="space-y-5">
+      @for (faq of faqs; track faq.question) {
+        <div>
+          <dt class="font-semibold text-slate-900 dark:text-white">{{ faq.question }}</dt>
+          <dd class="mt-1 text-slate-600 dark:text-slate-400">{{ faq.answer }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-20 sm:pb-28">
+  <div class="max-w-3xl mx-auto text-center rounded-2xl border border-indigo-200 dark:border-indigo-500/30 bg-indigo-50/70 dark:bg-indigo-500/10 p-8">
+    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">Tell us the problem. We will shape the product.</h2>
+    <p class="text-slate-600 dark:text-slate-400 mb-6">Describe what slows your business down, and we will suggest a first step.</p>
+    <a
+      routerLink="/" fragment="contact"
+      (click)="start()"
+      class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors"
+    >
+      Start a Project
+      <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+    </a>
+  </div>
+</section>

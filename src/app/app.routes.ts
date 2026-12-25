@@ -49,6 +49,16 @@ export const routes: Routes = [
     data: { slug: article.slug, description: article.description },
   })),
   {
+    path: 'you-own-the-product',
+    loadComponent: () =>
+      import('./components/ownership/ownership.component').then((m) => m.OwnershipComponent),
+    title: 'You Own the Product We Build | 5Tan Solutions',
+    data: {
+      description:
+        'At 5Tan Solutions, the product we build for you is yours. See how we start small, show progress every two weeks and keep you in control.',
+    },
+  },
+  {
     path: 'privacy',
     loadComponent: loadLegal,
     title: 'Privacy Policy | 5Tan Solutions',
