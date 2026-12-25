@@ -35,11 +35,11 @@ export class PortfolioComponent {
   readonly ExternalLinkIcon = ExternalLink;
   readonly CoverIcon = GraduationCap;
 
-  /** Projects shown before "View all". */
-  readonly featured = 3;
+  /** Projects shown before "View all": the six live ones, ordered by appeal to a business buyer. */
+  readonly featured = 6;
   readonly showAll = signal(false);
 
-  /** Projects with a live demo come first: they are the proof a visitor can check. */
+  /** Live projects come first, then ordered by how closely they match what business buyers look for. */
   readonly projects: Project[] = [
     {
       title: 'Library Management System (PLAMS)',
@@ -51,6 +51,15 @@ export class PortfolioComponent {
       demoLink: 'https://plams.5tansolution.com',
     },
     {
+      title: 'MS Trade Hub',
+      category: 'Client Project',
+      description:
+        'A website and sales admin for an architectural lighting and smart-home importer: product catalogue, enquiries, quotations and invoices.',
+      tags: ['Laravel', 'Vue 3', 'TypeScript', 'Admin Portal'],
+      image: { src: 'assets/portfolio/ms-trade-hub.webp', width: 900, height: 416 },
+      demoLink: 'https://mstradehub.com',
+    },
+    {
       title: "Zehra's Canvas",
       category: 'Client Project',
       description:
@@ -58,15 +67,6 @@ export class PortfolioComponent {
       tags: ['PHP', 'SQLite', 'Admin Panel', 'SEO'],
       image: { src: 'assets/portfolio/zehras-canvas.webp', width: 900, height: 416 },
       demoLink: 'https://zehrascanvas.5tansolution.com',
-    },
-    {
-      title: 'Falah Foundation',
-      category: 'Non-profit Website',
-      description:
-        'The website of a Lahore foundation that has supported children with special needs since 2009, with online donations, a shop and volunteer sign-up. A new website and mobile app are in progress.',
-      tags: ['WordPress', 'Elementor', 'GiveWP', 'WooCommerce'],
-      image: { src: 'assets/portfolio/falah-foundation.webp', width: 900, height: 416 },
-      demoLink: 'https://www.falahfoundation.org.pk/',
     },
     {
       title: 'Al Rahim Zaika House',
@@ -79,15 +79,6 @@ export class PortfolioComponent {
       linkLabel: 'Get it on Google Play',
     },
     {
-      title: 'MS Trade Hub',
-      category: 'Client Project',
-      description:
-        'A website and sales admin for an architectural lighting and smart-home importer: product catalogue, enquiries, quotations and invoices.',
-      tags: ['Laravel', 'Vue 3', 'TypeScript', 'Admin Portal'],
-      image: { src: 'assets/portfolio/ms-trade-hub.webp', width: 900, height: 416 },
-      demoLink: 'https://mstradehub.com',
-    },
-    {
       title: 'Wee Wonders',
       category: "Children's Learning Website",
       description:
@@ -95,6 +86,15 @@ export class PortfolioComponent {
       tags: ['Laravel', 'MySQL', 'Tailwind CSS', 'Admin Panel'],
       image: { src: 'assets/portfolio/wee-wonders.webp', width: 900, height: 416 },
       demoLink: 'https://weewonders.5tansolution.com',
+    },
+    {
+      title: 'Falah Foundation',
+      category: 'Non-profit Website',
+      description:
+        'The website of a Lahore foundation that has supported children with special needs since 2009, with online donations, a shop and volunteer sign-up. A new website and mobile app are in progress.',
+      tags: ['WordPress', 'Elementor', 'GiveWP', 'WooCommerce'],
+      image: { src: 'assets/portfolio/falah-foundation.webp', width: 900, height: 416 },
+      demoLink: 'https://www.falahfoundation.org.pk/',
     },
     {
       title: '5Tan ERP Suite',
@@ -105,19 +105,19 @@ export class PortfolioComponent {
       image: { src: 'assets/portfolio/erp-suite.jpg', width: 600, height: 400 },
     },
     {
-      title: 'School ERP Management System',
-      category: 'Education Product',
-      description:
-        'Attendance, exams, fees and class communication in one portal, with performance insights for schools and institutes.',
-      tags: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery'],
-    },
-    {
       title: 'Healthcare Management System',
       category: 'Industry Solution',
       description:
         'Appointments, patient records and lab workflows connected, so clinic staff and doctors stay coordinated.',
       tags: ['Angular', 'Laravel', 'MySQL', 'Scheduling'],
       image: { src: 'assets/portfolio/healthcare.jpg', width: 600, height: 400 },
+    },
+    {
+      title: 'School ERP Management System',
+      category: 'Education Product',
+      description:
+        'Attendance, exams, fees and class communication in one portal, with performance insights for schools and institutes.',
+      tags: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery'],
     },
     {
       title: 'Real Estate CRM Platform',

@@ -86,11 +86,11 @@ describe('Site', () => {
     expect(contact.componentInstance.form.brief).toContain('5Tan ERP Suite');
   });
 
-  it('shows three projects until "View all" is pressed', () => {
+  it('shows the six live projects until "View all" is pressed', () => {
     const fixture = TestBed.createComponent(PortfolioComponent);
     fixture.detectChanges();
     const host: HTMLElement = fixture.nativeElement;
-    expect(visibleItems(host, '#project-list')).toBe(3);
+    expect(visibleItems(host, '#project-list')).toBe(6);
 
     host.querySelector<HTMLButtonElement>('.more-btn')!.click();
     fixture.detectChanges();
