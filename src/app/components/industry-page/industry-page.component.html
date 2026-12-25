@@ -1,0 +1,117 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-12">
+  <div class="max-w-4xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a routerLink="/industries" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Industries</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ page.name }}</li>
+      </ol>
+    </nav>
+    <span class="section-badge">{{ page.name }}</span>
+    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">{{ page.headline }}</h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400">{{ page.intro }}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        routerLink="/" fragment="contact" (click)="enquire()"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+      >
+        Talk to us about this
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+      <a routerLink="/start-a-project" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm hover:border-indigo-500 transition-colors">
+        Write a project brief
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-10 sm:pb-14" aria-labelledby="problems-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="problems-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">Does this sound familiar?</h2>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      @for (item of page.problems; track item) {
+        <li class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-slate-700 dark:text-slate-300 text-sm sm:text-base">{{ item }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-10 sm:pb-14" aria-labelledby="builds-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="builds-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">What we would build</h2>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      @for (item of page.builds; track item.title) {
+        <li class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">{{ item.title }}</h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ item.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-10 sm:pb-14" aria-labelledby="proof-heading">
+  <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20">
+    <h2 id="proof-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">A real project: {{ page.proof.label }}</h2>
+    <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-4">{{ page.proof.text }}</p>
+    @if (page.proof.path) {
+      <a [routerLink]="page.proof.path" class="inline-flex items-center gap-1.5 font-semibold text-indigo-700 dark:text-indigo-300 underline underline-offset-4">
+        Read the case study
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+    } @else {
+      <p class="text-sm text-slate-600 dark:text-slate-400">Ask us for a walkthrough and we will show you how it works.</p>
+    }
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-10 sm:pb-14" aria-labelledby="start-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="start-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">How we would start</h2>
+    <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-5">{{ page.start }}</p>
+    <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-5">
+      Not sure about the first step? Our
+      <a routerLink="/" fragment="starter-packages" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">starter packages</a>
+      have a set scope and a clear deliverable, and
+      <a routerLink="/you-own-the-product" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">the product you get is yours</a>.
+    </p>
+    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Questions to think about first</h3>
+    <ul class="list-disc pl-6 space-y-1.5 text-slate-700 dark:text-slate-300 text-base sm:text-lg">
+      @for (item of page.questions; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-10 sm:pb-14" aria-labelledby="faq-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">Common questions</h2>
+    <div class="space-y-4">
+      @for (faq of page.faqs; track faq.q) {
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">{{ faq.q }}</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">{{ faq.a }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="px-4 sm:px-6 pb-16" aria-labelledby="related-heading">
+  <div class="max-w-4xl mx-auto">
+    <h2 id="related-heading" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">Related</h2>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-base">
+      @for (service of page.services; track service.slug) {
+        <li><a [routerLink]="['/services', service.slug]" class="underline underline-offset-4 text-indigo-700 dark:text-indigo-300">{{ service.label }}</a></li>
+      }
+      @for (other of others; track other.slug) {
+        @if (other.slug !== page.slug) {
+          <li><a [routerLink]="['/industries', other.slug]" class="underline underline-offset-4 text-slate-700 dark:text-slate-300">{{ other.name }}</a></li>
+        }
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-10">
+  <div class="max-w-3xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Start a project</li>
+      </ol>
+    </nav>
+    <span class="section-badge">Project brief</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      Describe your idea in <span class="text-gradient">two minutes</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400">
+      Only the first answer is needed. The rest helps us give you a useful reply. Nothing is sent from this page: you review the brief in our contact form and send it yourself.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-16" aria-labelledby="brief-heading">
+  <h2 id="brief-heading" class="sr-only">Your brief</h2>
+  <form class="max-w-3xl mx-auto space-y-5" (submit)="$event.preventDefault(); continue()">
+    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <label for="problem" class="block font-bold text-slate-900 dark:text-white mb-1">What problem are you trying to solve?</label>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-2">Describe what goes wrong today, in your own words.</p>
+      <textarea id="problem" rows="4" maxlength="1500" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" [value]="problem()" (input)="set('problem', $event)" required></textarea>
+    </div>
+
+    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <label for="users" class="block font-bold text-slate-900 dark:text-white mb-1">Who will use it? <span class="font-normal text-slate-500">(optional)</span></label>
+      <input id="users" type="text" maxlength="300" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="For example: my team of five, or my customers" [value]="users()" (input)="set('users', $event)" />
+    </div>
+
+    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <label for="today" class="block font-bold text-slate-900 dark:text-white mb-1">How do you do it today? <span class="font-normal text-slate-500">(optional)</span></label>
+      <input id="today" type="text" maxlength="300" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="For example: spreadsheets and WhatsApp" [value]="today()" (input)="set('today', $event)" />
+    </div>
+
+    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <label for="when" class="block font-bold text-slate-900 dark:text-white mb-1">When do you need it? <span class="font-normal text-slate-500">(optional)</span></label>
+      <select id="when" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" (change)="set('when', $event)">
+        <option value="">Select</option>
+        @for (item of timing; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <label for="success" class="block font-bold text-slate-900 dark:text-white mb-1">What would success look like? <span class="font-normal text-slate-500">(optional)</span></label>
+      <input id="success" type="text" maxlength="300" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-base text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="For example: orders in one place, nothing lost" [value]="success()" (input)="set('success', $event)" />
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        type="submit" [disabled]="!ready()"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
+      >
+        Continue to the contact form
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </button>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Not sure how to describe it? Try the
+        <a routerLink="/which-software-do-i-need" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">software guide</a>
+        first.
+      </p>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,26 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-12">
+  <div class="max-w-5xl mx-auto">
+    <span class="section-badge">Industries</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 max-w-3xl">
+      Software for <span class="text-gradient">your kind of business</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl">
+      Pick your industry to see the problems we usually solve, what we would build and a real project that shows it.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-16" aria-label="Industries">
+  <ul class="max-w-5xl mx-auto grid gap-4 md:grid-cols-2">
+    @for (page of pages; track page.slug) {
+      <li class="flex flex-col p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-indigo-500/60 transition-colors">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">{{ page.name }}</h2>
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400 mb-4">{{ page.headline }}</p>
+        <a [routerLink]="['/industries', page.slug]" class="mt-auto group inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+          See what we build<span class="sr-only"> for {{ page.name }}</span>
+          <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+        </a>
+      </li>
+    }
+  </ul>
+</section>

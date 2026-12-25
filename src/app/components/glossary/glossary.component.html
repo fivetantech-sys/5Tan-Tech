@@ -1,0 +1,40 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-10">
+  <div class="max-w-4xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Software glossary</li>
+      </ol>
+    </nav>
+    <span class="section-badge">Glossary</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      Software terms in <span class="text-gradient">plain English</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl">
+      The words software people use, explained for the person who is buying or running the software. If a term is missing, tell us and we will add it.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-16" aria-label="Definitions">
+  <dl class="max-w-4xl mx-auto grid gap-3">
+    @for (entry of terms; track entry.term) {
+      <div [id]="termId(entry.term)" class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 scroll-mt-28">
+        <dt class="text-lg font-bold text-slate-900 dark:text-white">{{ entry.term }}</dt>
+        <dd class="mt-1 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+          {{ entry.definition }}
+          @if (entry.more; as more) {
+            <a [routerLink]="more.path" class="ml-1 font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">{{ more.label }}</a>
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+  <p class="max-w-4xl mx-auto mt-8 text-slate-700 dark:text-slate-300">
+    Ready to talk about a project? Try the
+    <a routerLink="/which-software-do-i-need" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">software guide</a>
+    or
+    <a routerLink="/start-a-project" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">write a project brief</a>.
+  </p>
+</section>

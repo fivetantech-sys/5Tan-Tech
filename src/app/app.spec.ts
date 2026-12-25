@@ -15,6 +15,15 @@ import { LeadService } from './services/lead.service';
 import { IndustriesComponent } from './components/industries/industries.component';
 import { SERVICE_PAGES } from './content/service-pages';
 import { SERVICE_NAMES } from './content/site';
+import { INDUSTRY_PAGES } from './content/industry-pages';
+import { GLOSSARY } from './content/glossary';
+import { SoftwareQuizComponent } from './components/software-quiz/software-quiz.component';
+import { AiReadinessComponent } from './components/ai-readiness/ai-readiness.component';
+import { StartProjectComponent } from './components/start-project/start-project.component';
+import { CASE_STUDIES } from './content/case-studies';
+import { ARTICLES } from './content/articles';
+import { ARTICLE_META } from './content/article-meta';
+import { INDUSTRY_META } from './content/industry-meta';
 
 const visibleItems = (host: HTMLElement, list: string) =>
   host.querySelectorAll(`${list} > li:not(.\\!hidden)`).length;
@@ -243,6 +252,77 @@ describe('Site', () => {
     await harness.navigateByUrl('/services/devops');
     text = harness.routeNativeElement!.querySelector('app-process')!.textContent!;
     expect(text).toContain('Build in sprints');
+  });
+
+  it('gives every industry page real proof, questions and a link to an existing case study or a walkthrough offer', () => {
+    for (const page of INDUSTRY_PAGES) {
+      expect(page.problems.length).toBeGreaterThanOrEqual(3);
+      expect(page.builds.length).toBeGreaterThanOrEqual(3);
+      expect(page.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(page.questions.length).toBeGreaterThanOrEqual(3);
+      if (page.proof.path) {
+        const slug = page.proof.path.replace('/work/', '');
+        expect(CASE_STUDIES.some((study) => study.slug === slug)).toBeTrue();
+      }
+    }
+  });
+
+  it('renders an industry page into the page text', async () => {
+    const harness = await RouterTestingHarness.create('/industries/library-management-software');
+    const text = harness.routeNativeElement!.textContent!;
+    expect(text).toContain('Library management software');
+    expect(text).toContain('PLAMS');
+    expect(text).toContain('Common questions');
+  });
+
+  it('keeps the glossary free of duplicate terms', () => {
+    const names = GLOSSARY.map((entry) => entry.term.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('suggests a service and a first step only after the four quiz questions are answered', () => {
+    const fixture = TestBed.createComponent(SoftwareQuizComponent);
+    const quiz = fixture.componentInstance;
+    expect(quiz.result()).toBeNull();
+    quiz.pick('goal', 'time');
+    quiz.pick('place', 'sheets');
+    quiz.pick('user', 'team');
+    expect(quiz.result()).toBeNull();
+    quiz.pick('sure', 'unsure');
+    expect(quiz.result()!.primary.slug).toBe('ai-automation');
+    expect(quiz.result()!.step.name).toContain('Workflow Rescue Sprint');
+    quiz.pick('goal', 'sell');
+    expect(quiz.result()!.step.name).toContain('7-day discovery');
+  });
+
+  it('scores the AI assistant readiness checklist from what is ticked', () => {
+    const fixture = TestBed.createComponent(AiReadinessComponent);
+    const page = fixture.componentInstance;
+    expect(page.score()).toBe(0);
+    expect(page.verdict().title).toBe('Start smaller');
+    const tick = (id: string) => page.toggle(id, { target: { checked: true } } as unknown as Event);
+    ['repeat', 'answers', 'stable', 'channel'].forEach(tick);
+    expect(page.verdict().title).toBe('Nearly there');
+    ['person', 'escalate', 'hours', 'history'].forEach(tick);
+    expect(page.verdict().title).toBe('You look ready');
+  });
+
+  it('builds the project brief from the answers and needs the problem first', () => {
+    const fixture = TestBed.createComponent(StartProjectComponent);
+    const page = fixture.componentInstance;
+    expect(page.ready()).toBeFalse();
+    page.problem.set('Orders get lost');
+    page.users.set('My team of six');
+    expect(page.ready()).toBeTrue();
+    expect(page.brief()).toContain('The problem: Orders get lost');
+    expect(page.brief()).toContain('Who will use it: My team of six');
+  });
+
+  it('keeps the route metadata in step with the article and industry pages', () => {
+    const pick = (list: { slug: string; pageTitle: string; description: string }[]) =>
+      list.map(({ slug, pageTitle, description }) => ({ slug, pageTitle, description }));
+    expect(ARTICLE_META).toEqual(pick(ARTICLES));
+    expect(INDUSTRY_META).toEqual(pick(INDUSTRY_PAGES));
   });
 
   it('does not load the chat script until asked', () => {

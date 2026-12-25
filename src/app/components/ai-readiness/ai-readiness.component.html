@@ -1,0 +1,63 @@
+<header class="px-4 sm:px-6 pt-28 pb-8 sm:pt-36 sm:pb-12">
+  <div class="max-w-4xl mx-auto">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a routerLink="/" class="inline-block py-1 underline hover:text-indigo-700 dark:hover:text-indigo-300">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">AI assistant readiness checklist</li>
+      </ol>
+    </nav>
+    <span class="section-badge">Free checklist</span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5">
+      Is your business ready for an <span class="text-gradient">AI assistant?</span>
+    </h1>
+    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-3xl">
+      Tick what is true for your business today. Ten items decide whether an AI assistant will help your customers or frustrate them. Nothing is sent anywhere: the score is worked out on this page.
+    </p>
+  </div>
+</header>
+
+<section class="px-4 sm:px-6 pb-10" aria-labelledby="check-heading">
+  <h2 id="check-heading" class="sr-only">Checklist</h2>
+  <ul class="max-w-4xl mx-auto space-y-3">
+    @for (item of items; track item.id) {
+      <li>
+        <label class="flex items-start gap-3 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 cursor-pointer hover:border-indigo-500 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50 dark:has-[:checked]:bg-indigo-950/30">
+          <input type="checkbox" class="mt-1.5 h-4 w-4 accent-indigo-600" [checked]="checked().has(item.id)" (change)="toggle(item.id, $event)" />
+          <span>
+            <span class="block font-semibold text-slate-900 dark:text-white text-base sm:text-lg">{{ item.text }}</span>
+            <span class="block mt-1 text-sm text-slate-600 dark:text-slate-400">{{ item.why }}</span>
+          </span>
+        </label>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="px-4 sm:px-6 pb-16" aria-live="polite" aria-labelledby="score-heading">
+  <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/20">
+    <h2 id="score-heading" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-1">
+      Your score: {{ score() }} of {{ items.length }}
+    </h2>
+    <p class="text-lg font-bold text-indigo-700 dark:text-indigo-300 mb-2">{{ verdict().title }}</p>
+    <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg mb-5">{{ verdict().text }}</p>
+    <div class="flex flex-wrap gap-3">
+      <a
+        routerLink="/" fragment="contact" (click)="enquire()"
+        class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+      >
+        Talk to us about a pilot
+        <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
+      </a>
+      <a routerLink="/insights/when-an-ai-assistant-should-hand-over-to-a-person" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm hover:border-indigo-500 transition-colors">
+        When to hand over to a person
+      </a>
+    </div>
+    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">
+      See how an assistant behaves in the
+      <a routerLink="/" fragment="assistant-demo" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">sample on our home page</a>,
+      or read about our
+      <a routerLink="/services/ai-chatbots" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">AI chatbots and agents</a> service.
+    </p>
+  </div>
+</section>

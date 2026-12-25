@@ -2,7 +2,8 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { SERVICE_PAGES } from './content/service-pages';
 import { CASE_STUDIES } from './content/case-studies';
-import { ARTICLES } from './content/articles';
+import { ARTICLE_META } from './content/article-meta';
+import { INDUSTRY_META } from './content/industry-meta';
 
 const loadLegal = () =>
   import('./components/legal/legal.component').then((m) => m.LegalComponent);
@@ -41,13 +42,69 @@ export const routes: Routes = [
       description: 'Plain-language guides from 5Tan Solutions for people who are buying or running software.',
     },
   },
-  ...ARTICLES.map((article) => ({
+  ...ARTICLE_META.map((article) => ({
     path: `insights/${article.slug}`,
     loadComponent: () =>
       import('./components/article/article.component').then((m) => m.ArticleComponent),
     title: article.pageTitle,
     data: { slug: article.slug, description: article.description },
   })),
+  {
+    path: 'industries',
+    loadComponent: () =>
+      import('./components/industries-index/industries-index.component').then((m) => m.IndustriesIndexComponent),
+    title: 'Software for Your Industry | 5Tan Solutions',
+    data: {
+      description:
+        'See what 5Tan Solutions builds for libraries, schools, restaurants, non-profits, artists, clinics and growing companies, with a real project for each.',
+    },
+  },
+  ...INDUSTRY_META.map((page) => ({
+    path: `industries/${page.slug}`,
+    loadComponent: () =>
+      import('./components/industry-page/industry-page.component').then((m) => m.IndustryPageComponent),
+    title: page.pageTitle,
+    data: { slug: page.slug, description: page.description },
+  })),
+  {
+    path: 'which-software-do-i-need',
+    loadComponent: () =>
+      import('./components/software-quiz/software-quiz.component').then((m) => m.SoftwareQuizComponent),
+    title: 'Which Software Do I Need? | 5Tan Solutions',
+    data: {
+      description:
+        'Answer four short questions and get a plain suggestion of the kind of software help that fits your business, and a sensible first step.',
+    },
+  },
+  {
+    path: 'ai-assistant-readiness-checklist',
+    loadComponent: () =>
+      import('./components/ai-readiness/ai-readiness.component').then((m) => m.AiReadinessComponent),
+    title: 'AI Assistant Readiness Checklist | 5Tan Solutions',
+    data: {
+      description:
+        'Ten quick questions to check whether your business is ready for an AI assistant, with an honest score and what to fix first.',
+    },
+  },
+  {
+    path: 'glossary',
+    loadComponent: () => import('./components/glossary/glossary.component').then((m) => m.GlossaryComponent),
+    title: 'Software Glossary in Plain English | 5Tan Solutions',
+    data: {
+      description:
+        'Software terms explained in plain English for business owners: API, MVP, ERP, SaaS, CI/CD, no-code and more, from 5Tan Solutions.',
+    },
+  },
+  {
+    path: 'start-a-project',
+    loadComponent: () =>
+      import('./components/start-project/start-project.component').then((m) => m.StartProjectComponent),
+    title: 'Start a Project Brief | 5Tan Solutions',
+    data: {
+      description:
+        'Describe your idea in two minutes. Your brief goes to our contact form, where you review it and send it yourself. Nothing is sent from this page.',
+    },
+  },
   {
     path: 'about',
     loadComponent: () => import('./components/about/about.component').then((m) => m.AboutComponent),

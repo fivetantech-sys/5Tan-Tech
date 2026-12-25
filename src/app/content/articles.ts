@@ -523,4 +523,281 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'how-long-does-it-take-to-build-an-app',
+    pageTitle: 'How Long Does It Take to Build an App? | 5Tan Solutions',
+    description:
+      'What decides how long an app takes to build, why the first version should be small, and how to get a realistic timeline from a software company.',
+    headline: 'How long does it take to build an app?',
+    summary:
+      'It depends mostly on how much the first version has to do, how clear the idea is, and how quickly decisions are made. A small first version that real people can try is almost always quicker, and safer, than a big one built in secret.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+    shortTitle: 'How long to build an app',
+    closing: 'If you want a realistic timeline for your idea, describe it to us and we will tell you honestly what a sensible first version would be.',
+    sections: [
+      {
+        heading: 'Why nobody can give one number',
+        paragraphs: [
+          'Anyone who quotes a timeline before understanding your idea is guessing. "An app" can mean a simple order form or a system with accounts, payments, reports and staff screens. The time follows the scope.',
+        ],
+      },
+      {
+        heading: 'What decides the time',
+        bullets: [
+          'How many things the first version must do. Each extra feature adds design, building and testing.',
+          'How clear the idea is. A clear brief saves weeks of back and forth.',
+          'How many kinds of user it has. A customer screen and a staff screen are two jobs, not one.',
+          'Connections to other systems, such as payments, messaging or an existing database.',
+          'Which phones it must run on. Android, iPhone and the web are separate pieces of work.',
+          'How quickly you give feedback and decisions. Waiting for answers is the most common cause of delay.',
+        ],
+      },
+      {
+        heading: 'Why a small first version is faster and safer',
+        paragraphs: [
+          'The quickest way to a good app is to build the smallest useful version first, put it in front of real people and learn from what they do. You avoid spending months on features nobody wanted.',
+          'This is how we work: we build in two-week sprints and show a working version at the end of each, so you decide what comes next.',
+        ],
+      },
+      {
+        heading: 'Ways to shorten the start',
+        bullets: [
+          'Write a short brief before you talk to anyone. Our guide on what to put in a software brief helps.',
+          'Decide which one job the app must do well on day one.',
+          'Name one person who can make decisions for your side.',
+          'Use a defined first step. Our 7-day discovery package gives you a plan before you commit to a build.',
+        ],
+      },
+      {
+        heading: 'How to get a realistic estimate',
+        paragraphs: [
+          'Ask the company what it assumes. A good estimate lists what is included, what is not and what could change it. Be wary of a firm date given in the first conversation.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'what-should-a-software-brief-include',
+    pageTitle: 'What to Put in a Software Brief | 5Tan Solutions',
+    description:
+      'A simple checklist for writing a software project brief: the problem, the users, what you have today, what success looks like and what you are unsure about.',
+    headline: 'What to put in a software brief',
+    summary:
+      'A good brief is short. It says what problem you are solving, who will use the software, how you do the job today, what success looks like and what you are unsure about. You do not need technical words.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+    shortTitle: 'Software brief checklist',
+    closing: 'You can write a brief with our two-minute form, and nothing is sent until you review it and press send.',
+    sections: [
+      {
+        heading: 'Why a brief helps',
+        paragraphs: [
+          'A written brief makes your thinking clearer, speeds up the first conversation and lets you compare answers from different companies on equal terms. It does not have to be long. One page is plenty.',
+        ],
+      },
+      {
+        heading: 'The seven things to include',
+        bullets: [
+          'The problem. What goes wrong today, in your own words. Start here, not with features.',
+          'The people. Who will use the software, and roughly how many.',
+          'How you do it now. Paper, spreadsheets, chat messages, another system.',
+          'What success looks like. A result you could check, such as "no lost orders".',
+          'The must-haves. The few things the first version cannot do without.',
+          'The timing. A date or event that matters, or "no fixed date".',
+          'What you are unsure about. Naming doubts early saves time later.',
+        ],
+      },
+      {
+        heading: 'What you can leave out',
+        bullets: [
+          'Technical choices. A good company will recommend them and explain why.',
+          'A full feature list. A long list hides what matters most.',
+          'A final design. Rough ideas or screenshots of things you like are enough.',
+        ],
+      },
+      {
+        heading: 'A short example',
+        paragraphs: [
+          'We take food orders by phone and chat, and some get lost on busy nights. Our staff of six would use it, and customers should be able to order too. Today we use WhatsApp and a notebook. Success is every order in one place, with nothing missed. We would like to start within a few months. We are unsure whether we need an app or whether a website would do.',
+        ],
+      },
+      {
+        heading: 'What to do with it',
+        paragraphs: [
+          'Send the same brief to two or three companies and compare their replies. The best answer is not the longest. It is the one that asks good questions, says what it would leave out of the first version and is honest about what it does not know.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'what-does-an-ai-assistant-need-to-work',
+    pageTitle: 'What an AI Assistant Needs to Work Well | 5Tan Solutions',
+    description:
+      'What a business must prepare before an AI assistant can help customers: clear answers, a person to take over, a channel and a way to check how it is doing.',
+    headline: 'What an AI assistant needs to work well',
+    summary:
+      'An AI assistant needs approved answers to your common questions, a channel where customers already contact you, a person who can take over, and someone who reads real conversations to keep improving it. The technology is the smaller part.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+    shortTitle: 'What an AI assistant needs',
+    closing: 'If you want to know whether your business is ready, our checklist takes a few minutes, and we are happy to talk it through.',
+    sections: [
+      {
+        heading: 'The technology is the smaller part',
+        paragraphs: [
+          'Most failed assistants fail for business reasons, not technical ones. The answers were out of date, nobody took over hard questions, or nobody checked what customers really asked.',
+        ],
+      },
+      {
+        heading: 'Five things to prepare',
+        bullets: [
+          'Approved answers. A list of your most common questions with the answers you want given. The assistant should not invent its own.',
+          'A channel. The place customers already contact you, such as WhatsApp, your website or email.',
+          'A person to take over. Someone available to receive conversations the assistant should not handle.',
+          'Rules for stopping. Which topics always go to a person, such as complaints, refunds, health or legal questions.',
+          'A way to check. A simple measure, such as fewer repeat questions or faster replies, and someone who reads a sample of conversations each week.',
+        ],
+      },
+      {
+        heading: 'What an assistant is not',
+        paragraphs: [
+          'It is not a replacement for your team, and it is not a source of facts you have not given it. It handles repeated questions well and steps aside for the rest.',
+        ],
+      },
+      {
+        heading: 'Start with one small area',
+        paragraphs: [
+          'Pick one set of questions, such as opening hours and bookings, and pilot the assistant there. You learn how it behaves with real customers before you widen it. Our AI Assistant Pilot is built for this kind of first step.',
+        ],
+      },
+      {
+        heading: 'Check yourself first',
+        paragraphs: [
+          'Our readiness checklist turns these points into ten quick questions and gives you an honest score. If you are not ready, it tells you what to sort out first.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'custom-software-vs-no-code',
+    pageTitle: 'Custom Software or No-Code: Which Fits? | 5Tan Solutions',
+    description:
+      'A fair comparison of custom software and no-code tools: where each works best, where each struggles and how to choose for your business.',
+    headline: 'Custom software or no-code: which fits your business?',
+    summary:
+      'No-code tools are good for simple, standard jobs you want running quickly. Custom software is better when your process is unusual, when you need many users, special rules or connections, or when you expect the system to grow with you.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+    shortTitle: 'Custom software or no-code',
+    closing: 'If you are weighing the two, describe the job and we will tell you honestly whether a no-code tool would do.',
+    sections: [
+      {
+        heading: 'Both are real options',
+        paragraphs: [
+          'No-code tools let people build apps and automations by arranging blocks on screen. They have improved a lot. Custom software is written for your exact needs. Neither is always better. The right choice depends on the job.',
+        ],
+      },
+      {
+        heading: 'Where no-code works well',
+        bullets: [
+          'Simple forms, lists and approvals.',
+          'A quick test of an idea before you invest more.',
+          'Small teams with standard processes.',
+          'Jobs where a monthly subscription is acceptable.',
+        ],
+      },
+      {
+        heading: 'Where custom software works better',
+        bullets: [
+          'Processes that are specific to your business.',
+          'Many users, roles and permissions.',
+          'Connections to several other systems.',
+          'Rules and calculations that tools cannot express.',
+          'Products you want to own and change freely.',
+        ],
+      },
+      {
+        heading: 'A side-by-side view',
+        table: {
+          head: ['Question', 'No-code', 'Custom software'],
+          rows: [
+            ['Speed to first version', 'Often quick for simple jobs', 'Longer, but built for your job'],
+            ['Fit to your process', 'You adapt to the tool', 'The software adapts to you'],
+            ['Growth', 'Can hit limits as needs grow', 'Built to grow with you'],
+            ['Ongoing cost', 'Usually a subscription', 'Build cost, then upkeep'],
+            ['Control', 'The provider sets the rules', 'You decide, and you own the product'],
+          ],
+        },
+        after: 'These are tendencies, not rules. A good adviser will tell you which side your job falls on.',
+      },
+      {
+        heading: 'A common path',
+        paragraphs: [
+          'Many businesses start with a no-code tool, learn what they really need and later move the important parts to custom software. That is a sensible route, and the lessons from the first stage make the second one cheaper and clearer.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'in-house-developer-vs-software-studio',
+    pageTitle: 'In-House Developer or Software Studio? | 5Tan Solutions',
+    description:
+      'Should you hire a developer or work with a software studio? A fair look at cost, skills, speed and risk, and when each makes sense for a small business.',
+    headline: 'In-house developer or software studio?',
+    summary:
+      'Hire in-house when software is central to your business and you will have work for a developer every month. Work with a studio when you need a project built, a range of skills for a limited time, or a faster, lower-risk start.',
+    published: '2026-12-26',
+    modified: '2026-12-26',
+    shortTitle: 'Developer or studio',
+    closing: 'If you are deciding between the two, tell us what you need built and we will say honestly whether a studio is the right fit.',
+    sections: [
+      {
+        heading: 'The real question',
+        paragraphs: [
+          'It is not which is cheaper. It is whether you have steady, ongoing software work, or a project with a start and an end.',
+        ],
+      },
+      {
+        heading: 'When an in-house developer makes sense',
+        bullets: [
+          'Software is central to what you sell.',
+          'You will have new work for them every month.',
+          'You can manage a developer, or hire someone to lead them.',
+          'You want knowledge of the system to stay inside your company.',
+        ],
+      },
+      {
+        heading: 'When a studio makes sense',
+        bullets: [
+          'You have a defined project and want it built.',
+          'You need several skills, such as design, development and testing, without hiring each one.',
+          'You want to start quickly and avoid the time and risk of recruiting.',
+          'You want someone to own delivery and tell you what is done and what is next.',
+        ],
+      },
+      {
+        heading: 'Questions to compare',
+        table: {
+          head: ['Question', 'In-house developer', 'Software studio'],
+          rows: [
+            ['Skills', 'One person, one set of skills', 'A team with several skills'],
+            ['Start', 'After recruiting', 'Soon after agreeing the scope'],
+            ['If the person leaves', 'You lose knowledge', 'The studio carries on'],
+            ['Cost pattern', 'A steady salary', 'Paid per project or period'],
+            ['Management', 'You manage the work', 'A project manager owns delivery'],
+          ],
+        },
+        after: 'Many businesses use both: a studio to build the first version and a small in-house team to run it.',
+      },
+      {
+        heading: 'Protect yourself either way',
+        bullets: [
+          'Make sure you own the product when it is finished.',
+          'Keep clear documents so someone else could take over.',
+          'Ask for a working version early and often.',
+        ],
+      },
+    ],
+  },
 ];
