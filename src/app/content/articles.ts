@@ -286,4 +286,93 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: 'whatsapp-business-app-api-or-ai-assistant',
+    pageTitle: 'WhatsApp Business: App, API or AI Assistant | 5Tan Solutions',
+    description:
+      'The WhatsApp Business app, the WhatsApp API and a custom AI assistant compared: what each does, where each stops, and how to choose.',
+    headline: 'WhatsApp Business: app, API or AI assistant?',
+    summary:
+      'Stay on the Business app while a few people can answer every message by hand. Move to the API when you need several people, your own systems or automatic messages on one number. Add an AI assistant when many questions repeat and the answers already exist in your policies, prices or order records. Each step builds on the one before, so you do not have to jump to the last.',
+    published: '2026-12-25',
+    modified: '2026-12-25',
+    shortTitle: 'WhatsApp: app, API or AI',
+    closing: 'If customers reach you on WhatsApp and you are unsure which step fits, tell us how the messages flow today and we will give you an honest view.',
+    sections: [
+      {
+        heading: 'Three options, one ladder',
+        paragraphs: [
+          'For many businesses, WhatsApp is where customers already are. They ask about prices, send orders and chase deliveries there. As the messages pile up, three options come up again and again: keep using the WhatsApp Business app, move to the WhatsApp API, or add an AI assistant. They solve different problems, and the cheapest one that does the job is usually the right one.',
+        ],
+      },
+      {
+        heading: 'The three options side by side',
+        table: {
+          head: ['Option', 'What it is', 'Good for', 'Where it stops'],
+          rows: [
+            ['WhatsApp Business app', 'A free app made for small businesses, run from a phone', 'A small team that answers by hand: quick replies, labels, a product catalogue', 'Little automation, and it is hard to connect to your own systems'],
+            ['WhatsApp Business API', 'A way for software to send and receive WhatsApp messages, through Meta or an approved provider', 'Several agents on one number, order updates, links to your systems', 'It is a channel, not a brain: someone or something still has to write the replies'],
+            ['AI assistant on the API', 'Software that answers common questions and hands over to a person', 'Repeated questions with clear answers, out-of-hours replies', 'Only as good as the material it is given, and it needs a person for anything unusual'],
+          ],
+        },
+      },
+      {
+        heading: 'Level 1: the WhatsApp Business app',
+        paragraphs: [
+          'If a handful of people answer every message and you get a manageable number a day, the app is usually enough. Set up a business profile, add quick replies for the questions you answer all day, use labels to track who is waiting for what, and list your products in the catalogue.',
+          'It costs nothing to start, and you learn which questions come up most. That list becomes the most valuable thing you have if you automate later.',
+        ],
+      },
+      {
+        heading: 'Level 2: the WhatsApp API',
+        paragraphs: [
+          'The API lets software use WhatsApp. Through Meta or an approved provider, your own systems can send and receive messages, several people can share one number, and customers can get automatic updates such as an order confirmation. Two rules are worth knowing before you commit:',
+        ],
+        bullets: [
+          'The 24-hour window. When a customer messages you, you can reply freely for the next 24 hours. After that, you can only start a conversation with a message template that WhatsApp has approved in advance.',
+          'Costs and rules change. Meta and the provider you choose may charge for some kinds of messages, and the pricing has changed more than once. Check Meta\'s current pricing page rather than trusting an old article, including this one.',
+        ],
+        after: 'The API alone does not answer anyone. It is the pipe. People or software still have to decide what to say.',
+      },
+      {
+        heading: 'Level 3: an AI assistant',
+        paragraphs: [
+          'An assistant sits on top of the API and replies to common questions: opening hours, delivery areas, order status, how a product works. A good one is built around four rules:',
+        ],
+        bullets: [
+          'It answers from material you approve, such as your policies, price list and order records, not from guesses.',
+          'It says so when it does not know, instead of inventing an answer.',
+          'It hands over to a person with the full conversation, so the customer does not repeat themselves.',
+          'You can read what it said, so you can fix gaps and spot patterns.',
+        ],
+        after: 'One point is worth checking before you plan anything. Since January 2026, Meta\'s terms for the business platform have not allowed general-purpose AI chatbots, the kind that talk about anything. An assistant that handles your own customer support, orders and bookings is the kind the platform is built for. Rules like this can change, so read Meta\'s current terms.',
+      },
+      {
+        heading: 'How to choose',
+        paragraphs: ['Ask yourself these questions in order:'],
+        bullets: [
+          'Can the people we have answer everything by hand without customers waiting too long? If yes, stay on the app.',
+          'Do we need several agents, our own systems or automatic updates? If yes, look at the API.',
+          'Are most messages the same twenty questions with answers we already know? If yes, an assistant is worth a pilot.',
+          'Are most messages unusual, emotional or high-value? Then keep people in front, and use software only to help them.',
+        ],
+      },
+      {
+        heading: 'What to ask anyone who offers you a WhatsApp assistant',
+        bullets: [
+          'Where do its answers come from, and can I see that material?',
+          'What happens when it is not sure?',
+          'Who can read the conversations, and where are they stored?',
+          'What will I pay Meta and the provider each month, and what does the provider charge on top?',
+          'If I change provider later, do I keep my number, my history and my set-up?',
+        ],
+      },
+      {
+        heading: 'The takeaway',
+        paragraphs: [
+          'WhatsApp automation is a ladder with three steps, not a single product. Most businesses should climb only as far as their message volume and the repetition of their questions justify. A small pilot on one use case will tell you more than any comparison article.',
+        ],
+      },
+    ],
+  },
 ];
