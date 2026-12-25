@@ -28,6 +28,8 @@ export interface IndustryPage {
   services: { slug: string; label: string }[];
   /** Starts the contact form message. */
   brief: string;
+  /** Insights articles that help a buyer in this industry. */
+  guides: { label: string; path: string }[];
   faqs: { q: string; a: string }[];
 }
 
@@ -72,6 +74,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'mobile-apps', label: 'Mobile app development' },
     ],
     brief: 'I would like to know more about software for our library.',
+    guides: [{ label: 'Choosing library management software', path: '/insights/choosing-library-management-software' }],
     faqs: [
       {
         q: 'Can a small library use library software?',
@@ -126,6 +129,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'power-bi', label: 'Power BI and dashboards' },
     ],
     brief: 'I would like a walkthrough of the School ERP Management System.',
+    guides: [{ label: 'What to put in a software brief', path: '/insights/what-should-a-software-brief-include' }, { label: 'Choosing library management software', path: '/insights/choosing-library-management-software' }],
     faqs: [
       {
         q: 'Do we have to replace everything at once?',
@@ -179,6 +183,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'websites-ecommerce', label: 'Websites and e-commerce' },
     ],
     brief: 'I run a food business and want our own ordering app.',
+    guides: [{ label: 'WhatsApp Business: app, API or AI assistant', path: '/insights/whatsapp-business-app-api-or-ai-assistant' }, { label: 'How long does it take to build an app?', path: '/insights/how-long-does-it-take-to-build-an-app' }],
     faqs: [
       {
         q: 'Why have our own app instead of using a delivery platform?',
@@ -234,6 +239,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'maintenance-support', label: 'Maintenance and support' },
     ],
     brief: 'We are a non-profit and need help with our website.',
+    guides: [{ label: 'Questions to ask before hiring a software company', path: '/insights/questions-to-ask-before-hiring-a-software-company' }],
     faqs: [
       {
         q: 'Can you improve a website we already have?',
@@ -289,6 +295,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'ui-ux-design', label: 'UI/UX design' },
     ],
     brief: 'I sell my work online and want my own website or shop.',
+    guides: [{ label: 'Custom software or no-code', path: '/insights/custom-software-vs-no-code' }],
     faqs: [
       {
         q: 'Do I need payments on the site?',
@@ -343,6 +350,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'application-security', label: 'Application security' },
     ],
     brief: 'I would like a walkthrough of the Healthcare Management System.',
+    guides: [{ label: 'When an AI assistant should hand over to a person', path: '/insights/when-an-ai-assistant-should-hand-over-to-a-person' }, { label: 'What an AI assistant needs to work well', path: '/insights/what-does-an-ai-assistant-need-to-work' }],
     faqs: [
       {
         q: 'Is patient information kept private?',
@@ -396,6 +404,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       { slug: 'custom-software', label: 'Custom software development' },
     ],
     brief: 'I would like a walkthrough of the 5Tan ERP Suite.',
+    guides: [{ label: 'When a spreadsheet stops being enough', path: '/insights/when-a-spreadsheet-stops-being-enough' }, { label: 'Custom or ready-made software', path: '/insights/custom-vs-ready-made-software' }],
     faqs: [
       {
         q: 'Do we need an ERP, or just better spreadsheets?',

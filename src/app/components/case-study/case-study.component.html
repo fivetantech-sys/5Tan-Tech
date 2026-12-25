@@ -83,6 +83,13 @@
       <lucide-icon [img]="ArrowRightIcon" class="w-4 h-4" aria-hidden="true" />
     </a>
 
+    @if (industry; as match) {
+      <p class="mt-10 text-sm text-slate-600 dark:text-slate-400">
+        Read more: <a [routerLink]="match.path" class="font-semibold underline underline-offset-4 text-indigo-700 dark:text-indigo-300">{{ match.label }}</a>
+        or <a routerLink="/industries" class="underline underline-offset-4 text-indigo-700 dark:text-indigo-300">all industries</a>.
+      </p>
+    }
+
     <p class="mt-12 text-sm font-semibold text-slate-900 dark:text-white">More of our work</p>
     <ul class="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
       @for (other of others; track other.slug) {

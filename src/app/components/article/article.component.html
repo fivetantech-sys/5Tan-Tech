@@ -81,6 +81,16 @@
       </p>
     </section>
 
+    <section class="mb-8" aria-labelledby="keep-reading-heading">
+      <h2 id="keep-reading-heading" class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">Keep reading</h2>
+      <ul class="list-disc pl-6 space-y-1 text-base sm:text-lg text-slate-700 dark:text-slate-300">
+        @for (item of keepReading; track item.path) {
+          <li><a [routerLink]="item.path" class="underline text-indigo-700 dark:text-indigo-300">{{ item.label }}</a></li>
+        }
+        <li><a routerLink="/industries" class="underline text-indigo-700 dark:text-indigo-300">Software for your industry</a></li>
+      </ul>
+    </section>
+
     <div class="text-center mt-8" data-keep-clear>
       <a
         routerLink="/" fragment="contact"

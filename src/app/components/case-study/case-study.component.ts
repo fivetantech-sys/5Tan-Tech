@@ -21,6 +21,18 @@ export class CaseStudyComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly ArrowRightIcon = ArrowRight;
+
+  /** The industry page that matches each case study, where there is one. */
+  private readonly industryPaths: Record<string, { path: string; label: string }> = {
+    'plams-library-management': { path: '/industries/library-management-software', label: 'Software for libraries' },
+    'zehras-canvas-art-shop': { path: '/industries/online-shop-for-artists-and-makers', label: 'Online shops for artists and makers' },
+    'falah-foundation-website': { path: '/industries/nonprofit-website-donations', label: 'Websites for non-profits' },
+    'al-rahim-zaika-house-ordering-app': { path: '/industries/restaurant-ordering-app', label: 'Ordering apps for restaurants' },
+  };
+
+  get industry(): { path: string; label: string } | undefined {
+    return this.industryPaths[this.slug()];
+  }
   readonly CheckIcon = Check;
   readonly ExternalLinkIcon = ExternalLink;
 

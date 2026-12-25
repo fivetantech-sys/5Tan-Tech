@@ -107,6 +107,9 @@
       @for (service of page.services; track service.slug) {
         <li><a [routerLink]="['/services', service.slug]" class="underline underline-offset-4 text-indigo-700 dark:text-indigo-300">{{ service.label }}</a></li>
       }
+      @for (guide of page.guides; track guide.path) {
+        <li><a [routerLink]="guide.path" class="underline underline-offset-4 text-indigo-700 dark:text-indigo-300">Guide: {{ guide.label }}</a></li>
+      }
       @for (other of others; track other.slug) {
         @if (other.slug !== page.slug) {
           <li><a [routerLink]="['/industries', other.slug]" class="underline underline-offset-4 text-slate-700 dark:text-slate-300">{{ other.name }}</a></li>
